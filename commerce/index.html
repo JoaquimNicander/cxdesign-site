@@ -325,7 +325,10 @@
       <div class="block"><h4>Hantera</h4>
         <div class="actions">
           <div class="row2"><button id="pack" ${norm(o.status)!=="ny"?"disabled":""}>✔ Markera packad</button><button id="printOne">🖨 Packsedel</button></div>
-          <div class="row2"><input id="track" placeholder="Spårningsnummer (Postnord)" value="${esc(o.tracking||"")}"></div>
+          <div class="row2">${o.sendify_shipment_id
+            ?`<a class="btn" href="https://se.sendify.com/shipments" target="_blank" rel="noopener" style="text-decoration:none;flex:1;text-align:center;background:#e3f1e6;border-color:#b9dcc2;color:var(--green)">📦 Ligger i Sendify ✓ – öppna</a><button id="sendifyAgain" title="Skapa en ny sändning i Sendify" style="color:var(--mute)">↻</button>`
+            :`<button id="sendify" style="flex:1">📦 Skapa fraktsedel i Sendify</button>`}</div>
+          <div class="row2"><input id="track" placeholder="Spårningsnummer${o.sendify_shipment_id?" (hämtas från Sendify om tomt)":" (Postnord)"}" value="${esc(o.tracking||"")}"></div>
           <label class="chk"><input type="checkbox" id="mail" checked> Mejla kunden "ditt paket är på väg"</label>
           <button class="g" id="ship" ${norm(o.status)==="skickad"?"disabled":""}>🚚 Markera skickad${norm(o.status)==="skickad"?" (klar)":""}</button>
           ${o.shipped_mail_sent_at?`<div class="ok">Skickat-mejl gick ${dt(o.shipped_mail_sent_at)}</div>`:""}
@@ -341,6 +344,8 @@
     $("saveNote").onclick=()=>act({action:"note",id:o.id,note:$("note").value},"Anteckning sparad");
     $("ship").onclick=()=>act({action:"ship",id:o.id,tracking:$("track").value,sendMail:$("mail").checked},"Markerad som skickad");
     $("printOne").onclick=()=>printSheets([o]);
+    if($("sendify")) $("sendify").onclick=()=>{ $("sendify").disabled=true; $("sendify").textContent="Skapar…"; act({action:"sendify_create",id:o.id},"Sändning skapad i Sendify – välj frakt och boka där"); };
+    if($("sendifyAgain")) $("sendifyAgain").onclick=()=>{ if(confirm("Skapa en ny sändning i Sendify för den här ordern?")) act({action:"sendify_create",id:o.id,force:true},"Ny sändning skapad i Sendify"); };
   }
   function close(){$("drawer").classList.remove("open");$("overlay").classList.remove("on");}
   $("overlay").onclick=close;
