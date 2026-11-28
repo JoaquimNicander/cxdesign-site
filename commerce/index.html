@@ -59,6 +59,8 @@
   .actions .row2{display:flex;gap:8px}
   .actions input,.actions textarea{flex:1;background:#fff;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 12px;font:500 .9rem 'Inter Tight',sans-serif}
   .actions textarea{width:100%;min-height:60px;resize:vertical}
+  .actions label{display:flex;flex-direction:column;gap:4px;font:600 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .actions label input,.actions label textarea{font:500 .95rem 'Inter Tight',sans-serif;text-transform:none;letter-spacing:0;color:var(--txt)}
   label.chk{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--mute)}
   .ok{color:var(--green);font-size:.88rem;min-height:1.2em}
   .overlay{position:fixed;inset:0;background:rgba(20,17,14,.35);z-index:10;display:none}
@@ -169,6 +171,7 @@
     <button id="printOpen">🖨 Packsedlar (alla nya)</button>
     <button id="csv">⬇ CSV</button>
     <button id="refresh">↻ Uppdatera</button>
+    <button id="settingsBtn" title="Säljaruppgifter för kvitton">⚙︎ Inställningar</button>
     <button id="logout">Logga ut</button>
   </div>
 </header>
@@ -229,6 +232,21 @@
 
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer"></aside>
+<div class="overlay" id="setOverlay"></div>
+<div class="drawer" id="setDrawer" style="max-width:520px">
+  <button class="x" id="setClose">✕</button>
+  <h2>Säljaruppgifter</h2>
+  <div style="color:var(--mute);margin-bottom:14px">Står på kvittot. Org.nr och adress krävs enligt bokföringslagen.</div>
+  <div class="actions">
+    <label>Firmanamn<input id="s_name"></label>
+    <label>Organisationsnummer<input id="s_orgnr" placeholder="XXXXXX-XXXX"></label>
+    <label>Momsregistreringsnummer<input id="s_vatnr" placeholder="SE XXXXXXXXXX 01"></label>
+    <label>Postadress<textarea id="s_address" placeholder="Gatan 1&#10;312 00 Laholm"></textarea></label>
+    <label>E-post på kvittot<input id="s_email"></label>
+    <button class="g" id="setSave">Spara</button>
+    <div class="ok" id="setMsg"></div>
+  </div>
+</div>
 <div id="print"></div>
 
 <script>
@@ -332,6 +350,8 @@
           <label class="chk"><input type="checkbox" id="mail" checked> Mejla kunden "ditt paket är på väg"</label>
           <button class="g" id="ship" ${norm(o.status)==="skickad"?"disabled":""}>🚚 Markera skickad${norm(o.status)==="skickad"?" (klar)":""}</button>
           ${o.shipped_mail_sent_at?`<div class="ok">Skickat-mejl gick ${dt(o.shipped_mail_sent_at)}</div>`:""}
+          <div class="row2"><button id="receiptPrev">🧾 Visa kvitto</button><button id="receiptSend">✉️ Mejla kvitto${o.receipt_sent_at?" igen":""}</button></div>
+          ${o.receipt_sent_at?`<div class="ok">Kvitto mejlat ${dt(o.receipt_sent_at)}</div>`:""}
           <textarea id="note" placeholder="Intern anteckning">${esc(o.note||"")}</textarea>
           <div class="row2"><button id="saveNote">Spara anteckning</button><button id="reset" style="margin-left:auto;color:var(--mute)">Återställ till ny</button></div>
           <div class="ok" id="msg"></div>
@@ -344,10 +364,19 @@
     $("saveNote").onclick=()=>act({action:"note",id:o.id,note:$("note").value},"Anteckning sparad");
     $("ship").onclick=()=>act({action:"ship",id:o.id,tracking:$("track").value,sendMail:$("mail").checked},"Markerad som skickad");
     $("printOne").onclick=()=>printSheets([o]);
+    $("receiptPrev").onclick=async()=>{ try{ const d=await api({action:"receipt_preview",id:o.id}); const w=window.open("","_blank"); w.document.write('<!doctype html><title>Kvitto #'+o.id+'</title>'+d.html); w.document.close(); }catch(e){ $("msg").textContent="Fel: "+e.message; } };
+    $("receiptSend").onclick=async()=>{ const to=prompt("Mejla kvittot till:", o.customer_email||""); if(!to) return; try{ const d=await api({action:"receipt_send",id:o.id,to}); $("msg").textContent="Kvitto mejlat till "+d.sent_to; await load(); open(o.id); $("msg").textContent="Kvitto mejlat till "+d.sent_to; }catch(e){ $("msg").textContent="Fel: "+e.message; } };
     if($("sendify")) $("sendify").onclick=()=>{ $("sendify").disabled=true; $("sendify").textContent="Skapar…"; act({action:"sendify_create",id:o.id},"Sändning skapad i Sendify – välj frakt och boka där"); };
     if($("sendifyAgain")) $("sendifyAgain").onclick=()=>{ if(confirm("Skapa en ny sändning i Sendify för den här ordern?")) act({action:"sendify_create",id:o.id,force:true},"Ny sändning skapad i Sendify"); };
   }
   function close(){$("drawer").classList.remove("open");$("overlay").classList.remove("on");}
+  async function openSettings(){
+    $("setDrawer").classList.add("open"); $("setOverlay").classList.add("on"); $("setMsg").textContent="";
+    try{ const d=await api({action:"settings_get"}); const S=d.settings||{}; $("s_name").value=S.seller_name||""; $("s_orgnr").value=S.seller_orgnr||""; $("s_vatnr").value=S.seller_vatnr||""; $("s_address").value=S.seller_address||""; $("s_email").value=S.seller_email||""; }catch(e){ $("setMsg").textContent="Fel: "+e.message; }
+  }
+  function closeSettings(){$("setDrawer").classList.remove("open");$("setOverlay").classList.remove("on");}
+  $("settingsBtn").onclick=openSettings; $("setClose").onclick=closeSettings; $("setOverlay").onclick=closeSettings;
+  $("setSave").onclick=async()=>{ try{ await api({action:"settings_set",settings:{seller_name:$("s_name").value,seller_orgnr:$("s_orgnr").value,seller_vatnr:$("s_vatnr").value,seller_address:$("s_address").value,seller_email:$("s_email").value}}); $("setMsg").textContent="Sparat"; }catch(e){ $("setMsg").textContent="Fel: "+e.message; } };
   $("overlay").onclick=close;
   async function act(body,msg){
     try{ const d=await api(body); $("msg").textContent=msg+(body.action==="ship"?(d.mailed?" – mejl skickat":" – inget mejl skickat"):""); await load(); open(body.id); $("msg").textContent=msg+(body.action==="ship"?(d.mailed?" – mejl skickat":" – inget mejl skickat"):""); }
