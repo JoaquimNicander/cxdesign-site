@@ -364,7 +364,7 @@
     $("saveNote").onclick=()=>act({action:"note",id:o.id,note:$("note").value},"Anteckning sparad");
     $("ship").onclick=()=>act({action:"ship",id:o.id,tracking:$("track").value,sendMail:$("mail").checked},"Markerad som skickad");
     $("printOne").onclick=()=>printSheets([o]);
-    $("receiptPrev").onclick=async()=>{ try{ const d=await api({action:"receipt_preview",id:o.id}); const w=window.open("","_blank"); w.document.write('<!doctype html><title>Kvitto #'+o.id+'</title>'+d.html); w.document.close(); }catch(e){ $("msg").textContent="Fel: "+e.message; } };
+    $("receiptPrev").onclick=async()=>{ try{ const d=await api({action:"receipt_preview",id:o.id}); const w=window.open("","_blank"); w.document.write('<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>Kvitto #'+o.id+'</title></head><body style="margin:0">'+d.html+'</body></html>'); w.document.close(); }catch(e){ $("msg").textContent="Fel: "+e.message; } };
     $("receiptSend").onclick=async()=>{ const to=prompt("Mejla kvittot till:", o.customer_email||""); if(!to) return; try{ const d=await api({action:"receipt_send",id:o.id,to}); $("msg").textContent="Kvitto mejlat till "+d.sent_to; await load(); open(o.id); $("msg").textContent="Kvitto mejlat till "+d.sent_to; }catch(e){ $("msg").textContent="Fel: "+e.message; } };
     if($("sendify")) $("sendify").onclick=()=>{ $("sendify").disabled=true; $("sendify").textContent="Skapar…"; act({action:"sendify_create",id:o.id},"Sändning skapad i Sendify – välj frakt och boka där"); };
     if($("sendifyAgain")) $("sendifyAgain").onclick=()=>{ if(confirm("Skapa en ny sändning i Sendify för den här ordern?")) act({action:"sendify_create",id:o.id,force:true},"Ny sändning skapad i Sendify"); };
