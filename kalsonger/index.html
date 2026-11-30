@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hantverkarkalsongen – julklappen som sitter · CX Design</title>
+<meta name="description" content="Hantverkarkalsongen – kalsongen med hammare, skiftnyckel och tumstock. 1 par 199 kr, 2 par 299 kr, 3 par 399 kr. Alltid fraktfritt. 20 kr per par går till Prostatacancerfonden.">
+<meta property="og:title" content="Hantverkarkalsongen – julklappen som sitter">
+<meta property="og:description" content="2 par 299 kr, fraktfritt. 20 kr per par går till prostatacancerforskning.">
+<meta property="og:image" content="https://cxdesign.se/smartcraft/img/svart.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#efe9dd;--paper2:#e6dfd0;--ink:#14110e;--accent:#ff4d2e;--muted:#6b645a;--line:#d9d2c4;--white:#fbf8f2;--green:#1f6b4a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter Tight",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* top bar */
+  .bar{background:var(--ink);color:var(--paper);font-size:.82rem;letter-spacing:.02em;text-align:center;padding:9px 16px}
+  .bar b{color:var(--accent)}
+  nav{position:sticky;top:0;z-index:30;background:rgba(239,233,221,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+  .nav-in img{height:22px;display:block}
+  .navbtn{background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:.9rem;padding:10px 18px;border-radius:999px}
+  .navbtn:hover{background:var(--accent)}
+
+  /* hero */
+  .hero{padding:64px 0 40px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .eyebrow i{width:28px;height:1px;background:var(--accent);display:inline-block}
+  h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(3rem,7vw,5.6rem);line-height:.95;letter-spacing:-.02em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lead{margin-top:22px;font-size:1.15rem;max-width:30rem;color:#2f2a24}
+  .pricerow{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+  .pill{border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.95rem}
+  .pill.hot{background:var(--ink);color:var(--paper)}
+  .pill small{font-weight:400;color:inherit;opacity:.7;margin-left:4px}
+  .ctas{margin-top:30px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .btn{background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:14px;font-size:1.02rem;border:0;cursor:pointer;transition:transform .15s,background .2s}
+  .btn:hover{transform:translateY(-1px);background:#e8401f}
+  .sub{font-size:.9rem;color:var(--muted)}
+
+  .stage{position:relative;aspect-ratio:1/1.05;display:flex;align-items:center;justify-content:center}
+  .stage .disc{position:absolute;inset:8%;border-radius:50%;background:var(--paper2)}
+  .stage .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed var(--line);animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .stage img{position:relative;width:84%;filter:drop-shadow(0 30px 40px rgba(20,17,14,.25));transition:opacity .25s;animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+  .sticker{position:absolute;top:4%;right:2%;width:120px;height:120px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Instrument Serif",serif;font-size:1.25rem;line-height:1.05;transform:rotate(12deg);box-shadow:0 10px 30px rgba(255,77,46,.35)}
+  .sticker .a{display:block;font-size:1.1rem;white-space:nowrap}.sticker .b{display:block;font-size:1.45rem;white-space:nowrap;margin-top:2px}
+  .sticker small{display:block;font-family:"Inter Tight";font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;opacity:.9}
+  .flip{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .flip button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--muted)}
+  .flip button.on{background:var(--ink);color:var(--paper)}
+
+  /* marquee */
+  .marq{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0;overflow:hidden;white-space:nowrap;background:var(--paper)}
+  .marq div{display:inline-block;animation:marq 28s linear infinite;font-family:"Instrument Serif",serif;font-size:1.35rem}
+  .marq span{margin:0 28px}
+  .marq span::after{content:"✦";color:var(--accent);margin-left:28px;font-size:.9rem;vertical-align:middle}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* why */
+  .why{padding:72px 0 20px}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .why .c{background:var(--paper);padding:28px 26px}
+  .why .n{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:.8rem;margin-bottom:14px}
+  .why h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:1.7rem;line-height:1.1;margin-bottom:10px}
+  .why p{color:#3a342c;font-size:.98rem}
+
+  /* fund band */
+  .fundband{margin:56px 0 0;background:var(--ink);color:var(--paper);border-radius:24px;padding:36px 40px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center}
+  .fundband .big{font-family:"Instrument Serif",serif;font-size:4rem;line-height:1;color:var(--accent)}
+  .fundband .big small{font-size:1rem;font-family:"Inter Tight";color:var(--paper);opacity:.7;display:block;margin-top:4px}
+  .fundband h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:1.8rem;margin-bottom:6px}
+  .fundband p{color:rgba(239,233,221,.8);max-width:38rem}
+  .fundband .logo{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7;text-align:right}
+
+  /* order */
+  .order{padding:80px 0 90px}
+  .order h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;letter-spacing:-.02em}
+  .order .intro{color:var(--muted);margin:12px 0 30px;max-width:34rem}
+  .order-grid{display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
+  .steph{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:30px 0 12px;display:flex;align-items:center;gap:12px}
+  .steph::after{content:"";flex:1;height:1px;background:var(--line)}
+  .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .pack{position:relative;background:var(--white);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px 16px;cursor:pointer;transition:border-color .15s,transform .15s}
+  .pack:hover{transform:translateY(-2px)}
+  .pack.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
+  .pack .q{font-family:"Instrument Serif",serif;font-size:2.4rem;line-height:1}
+  .pack .q small{font-family:"Inter Tight";font-size:.9rem;color:var(--muted);margin-left:4px}
+  .pack .pr{margin-top:10px;font-weight:700;font-size:1.25rem}
+  .pack .per{font-size:.82rem;color:var(--muted)}
+  .pack .save{position:absolute;top:-10px;right:12px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.03em}
+  .pack .save.best{background:var(--green)}
+  .slots{display:grid;gap:10px}
+  .slot{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .slot .no{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);width:48px}
+  .slot .opts{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+  .seg button{border:0;background:transparent;font:inherit;font-size:.85rem;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:7px}
+  .seg button.on{background:var(--ink);color:var(--paper)}
+  .seg .dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+  .slot .rm{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:4px 6px}
+  .slot .rm:hover{color:var(--accent)}
+  .addmore{margin-top:10px;background:transparent;border:1.5px dashed var(--line);border-radius:14px;padding:12px;width:100%;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+  .addmore:hover{border-color:var(--ink);color:var(--ink)}
+
+  .summary{position:sticky;top:84px;background:var(--ink);color:var(--paper);border-radius:22px;padding:26px}
+  .summary h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:1.6rem;margin-bottom:14px}
+  .lines div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.95rem}
+  .lines .m{color:rgba(239,233,221,.6)}
+  .lines .free{color:#7fd6a5}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+  .total b{font-family:"Instrument Serif",serif;font-size:2.4rem;font-weight:400}
+  .fund{margin-top:12px;font-size:.86rem;color:rgba(239,233,221,.75);border-left:2px solid var(--accent);padding-left:10px}
+  .nudge{margin-top:12px;font-size:.88rem;color:#ffb3a3;min-height:1.3em}
+  .buy{margin-top:16px;width:100%;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:17px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+  .buy:disabled{opacity:.4;cursor:not-allowed}
+  .pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .pay span{font-size:.72rem;letter-spacing:.04em;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:3px 8px;color:rgba(239,233,221,.7)}
+  .err{display:none;margin-top:12px;background:#4a1a12;color:#ffd0c6;padding:10px 12px;border-radius:10px;font-size:.9rem}
+
+  /* facts */
+  .facts{padding:0 0 80px}
+  .facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--ink);padding-top:28px}
+  .facts b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .facts span{font-size:.95rem;color:#3a342c}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .thanks{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(20,17,14,.7);padding:20px}
+  .thanks.on{display:flex}
+  .thanks .card{background:var(--paper);border-radius:24px;max-width:520px;padding:38px 34px}
+  .thanks .check{width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:16px}
+  .thanks h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:2.2rem;line-height:1.05;margin-bottom:14px}
+  .thanks p{margin-bottom:10px}
+
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.stage{max-width:420px;margin:0 auto}.why-grid{grid-template-columns:1fr}.order-grid{grid-template-columns:1fr}.summary{position:static}.fundband{grid-template-columns:1fr;padding:28px}.fundband .logo{text-align:left}.facts-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.packs{grid-template-columns:1fr}.slot{grid-template-columns:1fr auto}.slot .no{display:none}.facts-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="thanks" id="thanks"><div class="card">
+  <div class="check">✓</div>
+  <h2>Tack! Paketet är snart på väg.</h2>
+  <p>Betalningen gick igenom och en orderbekräftelse är på väg till din mejl. Vi skickar med Postnord inom <b>2–5 arbetsdagar</b>.</p>
+  <p><b>20 kr per par</b> går till prostatacancerforskning – tack för att du bidrar.</p>
+  <p>Frågor? Mejla <a href="mailto:joaquim@cxdesign.se">joaquim@cxdesign.se</a>.</p>
+  <button class="btn" id="thanksClose" style="margin-top:10px">Tillbaka</button>
+</div></div>
+
+<div class="bar">Julklappen som sitter · <b>Alltid fraktfritt</b> · Beställ senast 18 dec för leverans till jul</div>
+<nav><div class="nav-in">
+  <a href="/"><img src="/logo-ink.png" alt="CX Design"></a>
+  <a class="navbtn" href="#bestall">Beställ</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow"><i></i> Hantverkarkalsongen</div>
+      <h1>Till honom som<br>har <em>alla</em> verktyg.<br>Utom dessa.</h1>
+      <p class="lead">Mjuk, skön kalsong tryckt med hammare, skiftnyckel och tumstock. Julklappen som får ett skratt på julafton – och används resten av året. Svart eller blå, storlek M–XL.</p>
+      <div class="pricerow">
+        <div class="pill">1 par<small>199 kr</small></div>
+        <div class="pill hot">2 par<small>299 kr</small></div>
+        <div class="pill">3 par<small>399 kr</small></div>
+      </div>
+      <div class="ctas">
+        <a class="btn" href="#bestall">Välj ditt paket →</a>
+        <span class="sub">Fraktfritt · 20 kr/par till Prostatacancerfonden</span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="ring"></div><div class="disc"></div>
+      <img id="heroImg" src="/smartcraft/img/svart.webp?v=2" alt="Hantverkarkalsongen, svart">
+      <div class="sticker"><div><span class="a">2 par</span><span class="b">299 kr</span><small>fraktfritt</small></div></div>
+      <div class="flip"><button type="button" class="on" data-side="">Framsida</button><button type="button" data-side="-bak">Baksida</button></div>
+    </div>
+  </div>
+</div></header>
+
+<div class="marq"><div>
+  <span>Hammare</span><span>Skiftnyckel</span><span>Tumstock</span><span>Fraktfritt</span><span>20 kr till forskningen</span><span>Svart eller blå</span><span>M · L · XL</span>
+  <span>Hammare</span><span>Skiftnyckel</span><span>Tumstock</span><span>Fraktfritt</span><span>20 kr till forskningen</span><span>Svart eller blå</span><span>M · L · XL</span>
+</div></div>
+
+<section class="why"><div class="wrap">
+  <div class="why-grid">
+    <div class="c"><div class="n">01</div><h3>En julklapp som faktiskt används</h3><p>Inte en prydnad i lådan. Mjukt, stretchigt material som håller formen och trycket tvätt efter tvätt.</p></div>
+    <div class="c"><div class="n">02</div><h3>Rätt storlek är lätt</h3><p>Normal passform – ta hans vanliga storlek. M, L eller XL. Osäker? L passar de flesta.</p></div>
+    <div class="c"><div class="n">03</div><h3>Två par är smartast</h3><p>Ett till honom, ett till svåger. Eller båda till honom – 299 kr för två är bara 100 kr mer än ett.</p></div>
+  </div>
+
+  <div class="fundband">
+    <div class="big">20 kr<small>per par</small></div>
+    <div>
+      <h3>Går till prostatacancerforskning</h3>
+      <p>Varje år får omkring 10 000 svenska män prostatacancer. För varje sålt par skänker vi 20 kr till Prostatacancerfonden. Ge honom något som också gör nytta för honom som aldrig går till doktorn.</p>
+    </div>
+    <div class="logo">Prostatacancer-<br>fonden</div>
+  </div>
+</div></section>
+
+<section class="order" id="bestall"><div class="wrap">
+  <h2>Sätt ihop paketet</h2>
+  <p class="intro">Välj antal par, sedan färg och storlek för varje. Blanda hur du vill – priset räknas på totalen.</p>
+  <div class="order-grid">
+    <div>
+      <div class="steph">Steg 1 · Antal</div>
+      <div class="packs" id="packs">
+        <div class="pack" data-n="1"><div class="q">1<small>par</small></div><div class="pr">199 kr</div><div class="per">fraktfritt</div></div>
+        <div class="pack on" data-n="2"><span class="save">Populärast</span><div class="q">2<small>par</small></div><div class="pr">299 kr</div><div class="per">150 kr/par · spara 99 kr</div></div>
+        <div class="pack" data-n="3"><span class="save best">Bästa pris</span><div class="q">3<small>par</small></div><div class="pr">399 kr</div><div class="per">133 kr/par · spara 198 kr</div></div>
+      </div>
+
+      <div class="steph">Steg 2 · Färg och storlek per par</div>
+      <div class="slots" id="slots"></div>
+      <button class="addmore" id="addmore" type="button">+ Lägg till ett par till (133 kr)</button>
+    </div>
+
+    <aside class="summary">
+      <h3>Ditt paket</h3>
+      <div class="lines" id="lines"></div>
+      <div class="total"><span>Att betala</span><b id="total">0 kr</b></div>
+      <div class="fund">Till prostatacancerforskning: <b id="fund">0 kr</b></div>
+      <div class="nudge" id="nudge"></div>
+      <button class="buy" id="buy">Till kassan</button>
+      <div class="pay"><span>Kort</span><span>Klarna</span><span>Apple Pay</span><span>Google Pay</span><span>Fraktfritt</span></div>
+      <div class="err" id="err"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="facts"><div class="wrap">
+  <div class="facts-grid">
+    <div><b>Material</b><span>Mjukt och stretchigt. Håller formen och trycket tvätt efter tvätt.</span></div>
+    <div><b>Storlekar</b><span>M, L och XL. Normal passform – ta din vanliga storlek.</span></div>
+    <div><b>Leverans</b><span>Postnord, 2–5 arbetsdagar. Alltid fraktfritt. Beställ senast 18 dec för jul.</span></div>
+    <div><b>Frågor</b><span><a href="mailto:joaquim@cxdesign.se">joaquim@cxdesign.se</a></span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot">
+  <div>© CX Marknad &amp; Kommunikation · Laholm · <a href="/">cxdesign.se</a></div>
+  <div>Säker betalning via Stripe · Org.nr 770320-3971</div>
+</div></footer>
+
+<script>
+(function(){
+  const FN="https://fueggdqtgmvldjbhcdfn.supabase.co/functions/v1/kalsong-checkout";
+  const TRACK="https://fueggdqtgmvldjbhcdfn.supabase.co/functions/v1/track";
+  const SHOP="kalsonger", PRICE=199, PACKS={1:199,2:299,3:399}, FUND=20;
+  const COLORS={svart:"Svart",bla:"Blå"}, DOTS={svart:"#2b2b2b",bla:"#2c5fb8"}, SIZES=["M","L","XL"];
+  const packTotal=n=>n<=0?0:(PACKS[n]||Math.round(PACKS[3]/3*n));
+  const kr=n=>n.toLocaleString("sv-SE")+" kr";
+
+  // tracking (cookieless)
+  const REF=new URLSearchParams(location.search).get("ref")||null;
+  const rid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2));
+  let VID=localStorage.getItem("cx_vid"); if(!VID){VID=rid();try{localStorage.setItem("cx_vid",VID);}catch(_){}}
+  let SID=sessionStorage.getItem("cx_sid"); if(!SID){SID=rid();try{sessionStorage.setItem("cx_sid",SID);}catch(_){}}
+  function track(type,extra,beacon){
+    const body=JSON.stringify(Object.assign({type,shop:SHOP,visitor_id:VID,session_id:SID,path:location.pathname,ref:REF},extra||{}));
+    try{ if(beacon&&navigator.sendBeacon){navigator.sendBeacon(TRACK,new Blob([body],{type:"text/plain"}));}
+         else{fetch(TRACK,{method:"POST",headers:{"Content-Type":"text/plain"},body,keepalive:true}).catch(()=>{});} }catch(_){}
+  }
+  track("pageview");
+
+  // hero flip
+  let side="";
+  const hero=document.getElementById("heroImg");
+  function setHero(){hero.style.opacity=0;setTimeout(()=>{hero.src="/smartcraft/img/svart"+side+".webp?v=2";hero.style.opacity=1;},200);}
+  let auto=setInterval(()=>{side=side?"":"-bak";document.querySelectorAll(".flip button").forEach(x=>x.classList.toggle("on",x.dataset.side===side));setHero();},3800);
+  document.querySelectorAll(".flip button").forEach(b=>b.addEventListener("click",()=>{clearInterval(auto);side=b.dataset.side;document.querySelectorAll(".flip button").forEach(x=>x.classList.toggle("on",x===b));setHero();}));
+
+  // slots
+  let slots=[{color:"svart",size:"L"},{color:"svart",size:"L"}];
+  let cartTracked=false;
+  const slotsEl=document.getElementById("slots");
+  function renderSlots(){
+    slotsEl.innerHTML=slots.map((s,i)=>`
+      <div class="slot" data-i="${i}">
+        <div class="no">Par ${i+1}</div>
+        <div class="opts">
+          <div class="seg" data-f="color">${Object.keys(COLORS).map(c=>`<button type="button" class="${s.color===c?"on":""}" data-v="${c}"><span class="dot" style="background:${DOTS[c]}"></span>${COLORS[c]}</button>`).join("")}</div>
+          <div class="seg" data-f="size">${SIZES.map(z=>`<button type="button" class="${s.size===z?"on":""}" data-v="${z}">${z}</button>`).join("")}</div>
+        </div>
+        <button type="button" class="rm" title="Ta bort" ${slots.length===1?"disabled style='opacity:.2'":""}>×</button>
+      </div>`).join("");
+    document.querySelectorAll("#packs .pack").forEach(p=>p.classList.toggle("on",Number(p.dataset.n)===slots.length));
+    update();
+  }
+  slotsEl.addEventListener("click",e=>{
+    const slot=e.target.closest(".slot"); if(!slot) return; const i=Number(slot.dataset.i);
+    if(e.target.closest(".rm")){ if(slots.length>1){slots.splice(i,1);renderSlots();} return; }
+    const b=e.target.closest("button[data-v]"); if(!b) return;
+    const f=b.closest(".seg").dataset.f; slots[i][f]=b.dataset.v; renderSlots();
+  });
+  document.getElementById("packs").addEventListener("click",e=>{
+    const p=e.target.closest(".pack"); if(!p) return; const n=Number(p.dataset.n);
+    while(slots.length<n) slots.push({...slots[slots.length-1]});
+    slots.length=n; renderSlots(); track("click",{label:"pack_"+n});
+  });
+  document.getElementById("addmore").addEventListener("click",()=>{ if(slots.length<50){slots.push({...slots[slots.length-1]});renderSlots();} });
+
+  function items(){ const m={}; slots.forEach(s=>{const k=s.color+"-"+s.size;m[k]=(m[k]||0)+1;}); return Object.entries(m).map(([k,n])=>{const [c,z]=k.split("-");return {color:c,size:z,qty:n};}); }
+  function update(){
+    const n=slots.length, sub=n*PRICE, total=packTotal(n), disc=sub-total;
+    document.getElementById("lines").innerHTML=
+      items().map(i=>`<div><span>${COLORS[i.color]} · ${i.size} × ${i.qty}</span><span>${kr(i.qty*PRICE)}</span></div>`).join("")
+      +(disc>0?`<div class="free"><span>Paketpris ${n} par</span><span>−${kr(disc)}</span></div>`:"")
+      +`<div class="m"><span>Frakt</span><span>Fraktfritt</span></div>`;
+    document.getElementById("total").textContent=kr(total);
+    document.getElementById("fund").textContent=kr(n*FUND);
+    document.getElementById("nudge").textContent=n===1?"Ett par till kostar bara 100 kr extra (2 par 299 kr)":n===2?"Ett par till kostar bara 100 kr extra (3 par 399 kr)":"";
+    if(!cartTracked){cartTracked=true;track("add_to_cart",{pairs:n,value:total});}
+  }
+
+  document.getElementById("buy").addEventListener("click",async()=>{
+    const b=document.getElementById("buy"), err=document.getElementById("err");
+    b.disabled=true; b.textContent="Öppnar kassan…"; err.style.display="none";
+    try{
+      const its=items(), n=slots.length;
+      track("checkout_start",{pairs:n,value:packTotal(n),meta:{items:its}},true);
+      const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({shop:SHOP,items:its,ref:REF||""})});
+      const d=await r.json();
+      if(!r.ok||!d.url) throw new Error(d.error||"Kunde inte öppna kassan");
+      location.href=d.url;
+    }catch(e){
+      track("checkout_error",{meta:{message:String(e.message||e)}});
+      err.textContent="Något gick fel: "+e.message+". Försök igen eller mejla joaquim@cxdesign.se.";
+      err.style.display="block"; b.disabled=false; b.textContent="Till kassan";
+    }
+  });
+
+  if(new URLSearchParams(location.search).get("paid")){document.getElementById("thanks").classList.add("on");history.replaceState(null,"",location.pathname);}
+  document.getElementById("thanksClose").onclick=()=>document.getElementById("thanks").classList.remove("on");
+  document.querySelectorAll(".navbtn,.ctas .btn").forEach(el=>el.addEventListener("click",()=>track("click",{label:"cta_bestall"})));
+  renderSlots();
+})();
+</script>
+</body>
+</html>
