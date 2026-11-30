@@ -342,7 +342,7 @@
         ${Number(o.fund_sek)?`<div class="line m"><span>Till välgörenhet</span><span>${kr(o.fund_sek)}</span></div>`:""}</div>
       <div class="block"><h4>Hantera</h4>
         <div class="actions">
-          <div class="row2"><button id="pack" ${norm(o.status)!=="ny"?"disabled":""}>✔ Markera packad</button><button id="printOne">🖨 Packsedel</button></div>
+          <div class="row2"><button id="pack" ${norm(o.status)!=="ny"?"disabled":""}>✔ Markera packad</button><button id="printOne">🖨 Packsedel</button><button id="labelOne">🏷 Adressetikett</button></div>
           <div class="row2">${o.sendify_shipment_id
             ?`<a class="btn" href="https://se.sendify.com/shipments" target="_blank" rel="noopener" style="text-decoration:none;flex:1;text-align:center;background:#e3f1e6;border-color:#b9dcc2;color:var(--green)">📦 Ligger i Sendify ✓ – öppna</a><button id="sendifyAgain" title="Skapa en ny sändning i Sendify" style="color:var(--mute)">↻</button>`
             :`<button id="sendify" style="flex:1">📦 Skapa fraktsedel i Sendify</button>`}</div>
@@ -364,6 +364,7 @@
     $("saveNote").onclick=()=>act({action:"note",id:o.id,note:$("note").value},"Anteckning sparad");
     $("ship").onclick=()=>act({action:"ship",id:o.id,tracking:$("track").value,sendMail:$("mail").checked},"Markerad som skickad");
     $("printOne").onclick=()=>printSheets([o]);
+    $("labelOne").onclick=()=>printLabel(o);
     $("receiptPrev").onclick=async()=>{ try{ const d=await api({action:"receipt_preview",id:o.id}); const w=window.open("","_blank"); w.document.write('<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>Kvitto #'+o.id+'</title></head><body style="margin:0">'+d.html+'</body></html>'); w.document.close(); }catch(e){ $("msg").textContent="Fel: "+e.message; } };
     $("receiptSend").onclick=async()=>{ const to=prompt("Mejla kvittot till:", o.customer_email||""); if(!to) return; try{ const d=await api({action:"receipt_send",id:o.id,to}); $("msg").textContent="Kvitto mejlat till "+d.sent_to; await load(); open(o.id); $("msg").textContent="Kvitto mejlat till "+d.sent_to; }catch(e){ $("msg").textContent="Fel: "+e.message; } };
     if($("sendify")) $("sendify").onclick=()=>{ $("sendify").disabled=true; $("sendify").textContent="Skapar…"; act({action:"sendify_create",id:o.id},"Sändning skapad i Sendify – välj frakt och boka där"); };
@@ -381,6 +382,58 @@
   async function act(body,msg){
     try{ const d=await api(body); $("msg").textContent=msg+(body.action==="ship"?(d.mailed?" – mejl skickat":" – inget mejl skickat"):""); await load(); open(body.id); $("msg").textContent=msg+(body.action==="ship"?(d.mailed?" – mejl skickat":" – inget mejl skickat"):""); }
     catch(e){ $("msg").textContent="Fel: "+e.message; }
+  }
+
+  // ---- Adressetikett ----
+  let SELLER=null;
+  async function seller(){ if(SELLER) return SELLER; try{ const d=await api({action:"settings_get"}); SELLER=d.settings||{}; }catch(_){ SELLER={}; } return SELLER; }
+  async function printLabel(o){
+    const S=await seller();
+    const a=o.shipping||{};
+    const sName=S.seller_name||"CX Marknad & Kommunikation";
+    const sAddr=(S.seller_address||"Bastena 291\n312 98 Våxtorp").split(/\n/).map(esc).join("<br>");
+    const html=`<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>Etikett #${o.id}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--w:148mm;--h:105mm}
+  @page{size:148mm 105mm;margin:0}
+  body{margin:0;background:#777;font-family:"Inter Tight",system-ui,sans-serif;color:#14110e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar{position:fixed;top:0;left:0;right:0;background:#14110e;color:#efe9dd;padding:10px 16px;display:flex;gap:10px;align-items:center;font-size:14px;z-index:9}
+  .bar button{font:inherit;font-weight:700;border:1px solid #555;background:#222;color:#efe9dd;border-radius:8px;padding:7px 12px;cursor:pointer}
+  .bar button.on{background:#ff4d2e;border-color:#ff4d2e;color:#fff}
+  .bar .p{margin-left:auto;background:#ff4d2e;border-color:#ff4d2e;color:#fff}
+  .wrap{padding:70px 0 40px;display:flex;justify-content:center}
+  .label{width:var(--w);height:var(--h);background:#fff;box-sizing:border-box;padding:7mm 8mm;display:grid;grid-template-columns:1fr 1.6fr;grid-template-rows:1fr auto;gap:0 7mm;position:relative;overflow:hidden}
+  .label::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4mm;background:#ff4d2e}
+  .from{border-right:1px solid #d9d2c4;padding-right:6mm;display:flex;flex-direction:column;gap:3mm}
+  .from img{width:30mm;display:block}
+  .from .k{font-family:"IBM Plex Mono",monospace;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:#6b645a}
+  .from .a{font-size:8.5pt;line-height:1.35;font-weight:500}
+  .to{display:flex;flex-direction:column;justify-content:center}
+  .to .k{font-family:"IBM Plex Mono",monospace;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:#6b645a;margin-bottom:2mm}
+  .to .n{font-size:16pt;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+  .to .a{font-size:13pt;font-weight:500;line-height:1.3;margin-top:1.5mm}
+  .to .a b{font-weight:800}
+  .foot{grid-column:1/-1;border-top:2px solid #14110e;margin-top:4mm;padding-top:2.5mm;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;font-size:8pt;color:#6b645a}
+  .foot .o{font-family:"IBM Plex Mono",monospace;color:#14110e;font-weight:500}
+  .foot .r{text-align:right}
+  .label.a7{--w:105mm;--h:74mm;padding:5mm 6mm;grid-template-columns:1fr 1.5fr;gap:0 5mm}
+  .label.a7 .from img{width:22mm}.label.a7 .from .a{font-size:7pt}.label.a7 .to .n{font-size:12.5pt}.label.a7 .to .a{font-size:10.5pt}.label.a7 .foot{font-size:6.5pt;margin-top:2mm}
+  .label.l46{--w:102mm;--h:152mm;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:8mm 9mm}
+  .label.l46 .from{border-right:0;border-bottom:1px solid #d9d2c4;padding:0 0 4mm;flex-direction:row;align-items:flex-start;justify-content:space-between}
+  .label.l46 .to .n{font-size:19pt}.label.l46 .to .a{font-size:15pt}
+  @media print{.bar{display:none}.wrap{padding:0}body{background:#fff}}
+</style></head><body>
+<div class="bar"><span>Format:</span><button class="on" data-f="">A6 liggande (148×105)</button><button data-f="a7">A7 liggande (105×74)</button><button data-f="l46">Etikett 102×152</button><button class="p" onclick="print()">🖨 Skriv ut</button></div>
+<div class="wrap"><div class="label" id="lab">
+  <div class="from"><img src="https://cxdesign.se/logo-ink.png" alt="CX Design"><div><div class="k">Avsändare</div><div class="a">${esc(sName)}<br>${sAddr}</div></div></div>
+  <div class="to"><div class="k">Till</div><div class="n">${esc(o.customer_name||"")}</div><div class="a">${esc(a.line1||"")}${a.line2?"<br>"+esc(a.line2):""}<br><b>${esc(a.postal_code||"")} ${esc((a.city||"").toUpperCase())}</b>${a.country&&a.country!=="SE"?"<br>"+esc(a.country):""}</div></div>
+  <div class="foot"><div><span class="o">Order #${o.id}</span></div><div class="r">Hantverkarkalsongen · 20 kr/par till Prostatacancerfonden<br>cxdesign.se</div></div>
+</div></div>
+<script>
+  document.querySelectorAll(".bar [data-f]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".bar [data-f]").forEach(x=>x.classList.toggle("on",x===b));const l=document.getElementById("lab");l.className="label "+b.dataset.f;const st=document.getElementById("pg")||document.head.appendChild(Object.assign(document.createElement("style"),{id:"pg"}));const m={"":"148mm 105mm",a7:"105mm 74mm",l46:"102mm 152mm"}[b.dataset.f];st.textContent="@page{size:"+m+";margin:0}";});
+</script></body></html>`;
+    const w=window.open("","_blank"); w.document.write(html); w.document.close();
   }
 
   const PRODIMG={svart:"/smartcraft/img/svart.webp",bla:"/smartcraft/img/bla.webp"};
