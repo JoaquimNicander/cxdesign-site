@@ -104,7 +104,9 @@
   .pack .save{position:absolute;top:-10px;right:12px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.03em}
   .pack .save.best{background:var(--green)}
   .slots{display:grid;gap:10px}
-  .slot{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .slot{display:grid;grid-template-columns:auto auto 1fr auto;gap:14px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 10px}
+  .slot .th{width:64px;height:64px;border-radius:12px;background:var(--paper2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .slot .th img{width:92%;height:92%;object-fit:contain;transition:opacity .2s}
   .slot .no{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);width:48px}
   .slot .opts{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
@@ -153,7 +155,7 @@
   .thanks p{margin-bottom:10px}
 
   @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.stage{max-width:420px;margin:0 auto}.why-grid{grid-template-columns:1fr}.order-grid{grid-template-columns:1fr}.summary{position:static}.fundband{grid-template-columns:1fr;padding:28px}.fundband .logo{text-align:left}.facts-grid{grid-template-columns:1fr 1fr}}
-  @media(max-width:560px){.packs{grid-template-columns:1fr}.slot{grid-template-columns:1fr auto}.slot .no{display:none}.facts-grid{grid-template-columns:1fr}}
+  @media(max-width:560px){.packs{grid-template-columns:1fr}.slot{grid-template-columns:auto 1fr auto}.slot .no{display:none}.slot .th{width:52px;height:52px}.facts-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -175,7 +177,7 @@
 <header class="hero"><div class="wrap">
   <div class="hero-grid">
     <div>
-      <div class="eyebrow"><i></i> Hantverkarkalsongen · <b id="soldTop">62</b> par sålda sedan november</div>
+      <div class="eyebrow"><i></i> Hantverkarkalsongen</div>
       <h1>Julklappen han<br>skrattar åt.<br><em>Och använder.</em></h1>
       <p class="lead">Kalsongen med verktygsbältet tryckt där det syns minst – hammare, skiftnyckel, tumstock. Mjuk, stretchig och omöjlig att glömma. <b>Till pappa, svåger, kollegan eller dig själv.</b> Svart eller blå, M–XL.</p>
       <div class="pricerow">
@@ -294,6 +296,7 @@
   function renderSlots(){
     slotsEl.innerHTML=slots.map((s,i)=>`
       <div class="slot" data-i="${i}">
+        <div class="th"><img src="/smartcraft/img/${s.color}.webp?v=2" alt="Hantverkarkalsongen ${COLORS[s.color]}"></div>
         <div class="no">Par ${i+1}</div>
         <div class="opts">
           <div class="seg" data-f="color">${Object.keys(COLORS).map(c=>`<button type="button" class="${s.color===c?"on":""}" data-v="${c}"><span class="dot" style="background:${DOTS[c]}"></span>${COLORS[c]}</button>`).join("")}</div>
