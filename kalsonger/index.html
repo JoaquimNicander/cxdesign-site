@@ -7,7 +7,7 @@
 <meta name="description" content="Hantverkarkalsongen – kalsongen med hammare, skiftnyckel och tumstock. 1 par 199 kr, 2 par 299 kr, 3 par 399 kr. Alltid fraktfritt. 20 kr per par går till Prostatacancerfonden.">
 <meta property="og:title" content="Hantverkarkalsongen – julklappen som sitter">
 <meta property="og:description" content="2 par 299 kr, fraktfritt. 20 kr per par går till prostatacancerforskning.">
-<meta property="og:image" content="https://cxdesign.se/smartcraft/img/svart.webp">
+<meta property="og:image" content="https://cxdesign.se/kalsonger/img/hero-man.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -32,6 +32,7 @@
   /* hero */
   .hero{padding:64px 0 40px;position:relative;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .eyebrow b{color:var(--accent)}
   .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
   .eyebrow i{width:28px;height:1px;background:var(--accent);display:inline-block}
   h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(3rem,7vw,5.6rem);line-height:.95;letter-spacing:-.02em}
@@ -50,6 +51,9 @@
   .stage .disc{position:absolute;inset:8%;border-radius:50%;background:var(--paper2)}
   .stage .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed var(--line);animation:spin 60s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
+  .stage video.man{position:relative;width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px rgba(20,17,14,.25);background:var(--paper2)}
+  .stage .disc,.stage .ring{display:none}
+  .stage{aspect-ratio:4/5}
   .stage img{position:relative;width:84%;filter:drop-shadow(0 30px 40px rgba(20,17,14,.25));transition:opacity .25s;animation:float 6s ease-in-out infinite}
   @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(1deg)}}
   .sticker{position:absolute;top:4%;right:2%;width:120px;height:120px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Instrument Serif",serif;font-size:1.25rem;line-height:1.05;transform:rotate(12deg);box-shadow:0 10px 30px rgba(255,77,46,.35)}
@@ -133,6 +137,11 @@
   .facts b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
   .facts span{font-size:.95rem;color:#3a342c}
 
+  .stickybar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);color:var(--paper);padding:10px 16px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -8px 24px rgba(0,0,0,.2)}
+  .stickybar b{font-family:"Instrument Serif",serif;font-size:1.3rem;font-weight:400}
+  .stickybar small{display:block;font-size:.72rem;opacity:.7}
+  .stickybar a{background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:10px;font-size:.95rem;white-space:nowrap}
+  @media(max-width:900px){.stickybar.show{display:flex}body.sb{padding-bottom:70px}}
   footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:var(--muted)}
   .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
@@ -157,7 +166,7 @@
   <button class="btn" id="thanksClose" style="margin-top:10px">Tillbaka</button>
 </div></div>
 
-<div class="bar">Julklappen som sitter · <b>Alltid fraktfritt</b> · Beställ senast 18 dec för leverans till jul</div>
+<div class="bar"><span id="cd">Beställ senast 18 dec för leverans till jul</span> · <b>Alltid fraktfritt</b> · 20 kr/par till Prostatacancerfonden</div>
 <nav><div class="nav-in">
   <a href="/"><img src="/logo-ink.png" alt="CX Design"></a>
   <a class="navbtn" href="#bestall">Beställ</a>
@@ -166,53 +175,52 @@
 <header class="hero"><div class="wrap">
   <div class="hero-grid">
     <div>
-      <div class="eyebrow"><i></i> Hantverkarkalsongen</div>
-      <h1>Till honom som<br>har <em>alla</em> verktyg.<br>Utom dessa.</h1>
-      <p class="lead">Mjuk, skön kalsong tryckt med hammare, skiftnyckel och tumstock. Julklappen som får ett skratt på julafton – och används resten av året. Svart eller blå, storlek M–XL.</p>
+      <div class="eyebrow"><i></i> Hantverkarkalsongen · <b id="soldTop">62</b> par sålda sedan november</div>
+      <h1>Julklappen han<br>skrattar åt.<br><em>Och använder.</em></h1>
+      <p class="lead">Kalsongen med verktygsbältet tryckt där det syns minst – hammare, skiftnyckel, tumstock. Mjuk, stretchig och omöjlig att glömma. <b>Till pappa, svåger, kollegan eller dig själv.</b> Svart eller blå, M–XL.</p>
       <div class="pricerow">
         <div class="pill">1 par<small>199 kr</small></div>
         <div class="pill hot">2 par<small>299 kr</small></div>
         <div class="pill">3 par<small>399 kr</small></div>
       </div>
       <div class="ctas">
-        <a class="btn" href="#bestall">Välj ditt paket →</a>
-        <span class="sub">Fraktfritt · 20 kr/par till Prostatacancerfonden</span>
+        <a class="btn" href="#bestall">Ja, jag vill ha dem →</a>
+        <span class="sub">Fraktfritt · Levereras före jul · 14 dagars ångerrätt</span>
       </div>
     </div>
     <div class="stage">
       <div class="ring"></div><div class="disc"></div>
-      <img id="heroImg" src="/smartcraft/img/svart.webp?v=2" alt="Hantverkarkalsongen, svart">
+      <video id="heroVid" class="man" autoplay muted loop playsinline poster="img/hero-man.webp" aria-label="Hantverkarkalsongen på modell"><source src="img/hero.webm" type="video/webm"><source src="img/hero.mp4" type="video/mp4"></video>
       <div class="sticker"><div><span class="a">2 par</span><span class="b">299 kr</span><small>fraktfritt</small></div></div>
-      <div class="flip"><button type="button" class="on" data-side="">Framsida</button><button type="button" data-side="-bak">Baksida</button></div>
     </div>
   </div>
 </div></header>
 
 <div class="marq"><div>
-  <span>Hammare</span><span>Skiftnyckel</span><span>Tumstock</span><span>Fraktfritt</span><span>20 kr till forskningen</span><span>Svart eller blå</span><span>M · L · XL</span>
-  <span>Hammare</span><span>Skiftnyckel</span><span>Tumstock</span><span>Fraktfritt</span><span>20 kr till forskningen</span><span>Svart eller blå</span><span>M · L · XL</span>
+  <span>2 par 299 kr</span><span>Fraktfritt</span><span>Levereras före jul</span><span>20 kr/par till forskningen</span><span>Svart eller blå</span><span>M · L · XL</span><span>Årets roligaste julklapp</span>
+  <span>2 par 299 kr</span><span>Fraktfritt</span><span>Levereras före jul</span><span>20 kr/par till forskningen</span><span>Svart eller blå</span><span>M · L · XL</span><span>Årets roligaste julklapp</span>
 </div></div>
 
 <section class="why"><div class="wrap">
   <div class="why-grid">
-    <div class="c"><div class="n">01</div><h3>En julklapp som faktiskt används</h3><p>Inte en prydnad i lådan. Mjukt, stretchigt material som håller formen och trycket tvätt efter tvätt.</p></div>
-    <div class="c"><div class="n">02</div><h3>Rätt storlek är lätt</h3><p>Normal passform – ta hans vanliga storlek. M, L eller XL. Osäker? L passar de flesta.</p></div>
-    <div class="c"><div class="n">03</div><h3>Två par är smartast</h3><p>Ett till honom, ett till svåger. Eller båda till honom – 299 kr för två är bara 100 kr mer än ett.</p></div>
+    <div class="c"><div class="n">01 · Skrattet</div><h3>Paketet alla pratar om på julafton</h3><p>Han vecklar upp dem, gänget skrattar, han tar på dem på juldagen. Sedan ligger de överst i lådan hela januari.</p></div>
+    <div class="c"><div class="n">02 · Kvaliteten</div><h3>Inte en skämtprodukt</h3><p>Mjukt, stretchigt material som håller formen och trycket tvätt efter tvätt. Normal passform – ta hans vanliga storlek, L passar de flesta.</p></div>
+    <div class="c"><div class="n">03 · Matten</div><h3>Två par är bara 100 kr mer än ett</h3><p>199 kr för ett. 299 kr för två. 399 kr för tre – ett till pappa, ett till svåger, ett till dig. Fraktfritt oavsett.</p></div>
   </div>
 
   <div class="fundband">
-    <div class="big">20 kr<small>per par</small></div>
+    <div class="big"><span id="fundTotal">1 240</span> kr<small>insamlat hittills</small></div>
     <div>
-      <h3>Går till prostatacancerforskning</h3>
-      <p>Varje år får omkring 10 000 svenska män prostatacancer. För varje sålt par skänker vi 20 kr till Prostatacancerfonden. Ge honom något som också gör nytta för honom som aldrig går till doktorn.</p>
+      <h3>Varje par är 20 kr till prostatacancerforskning</h3>
+      <p>Varje år får omkring 10 000 svenska män prostatacancer – många av dem sådana som aldrig går till doktorn. För varje sålt par skänker vi 20 kr till Prostatacancerfonden. En julklapp med lite mer mening än en till doftljus.</p>
     </div>
     <div class="logo">Prostatacancer-<br>fonden</div>
   </div>
 </div></section>
 
 <section class="order" id="bestall"><div class="wrap">
-  <h2>Sätt ihop paketet</h2>
-  <p class="intro">Välj antal par, sedan färg och storlek för varje. Blanda hur du vill – priset räknas på totalen.</p>
+  <h2>Sätt ihop hans paket</h2>
+  <p class="intro">Välj antal, sedan färg och storlek för varje par. Blanda hur du vill – priset räknas på totalen. Tar 30 sekunder.</p>
   <div class="order-grid">
     <div>
       <div class="steph">Steg 1 · Antal</div>
@@ -233,7 +241,7 @@
       <div class="total"><span>Att betala</span><b id="total">0 kr</b></div>
       <div class="fund">Till prostatacancerforskning: <b id="fund">0 kr</b></div>
       <div class="nudge" id="nudge"></div>
-      <button class="buy" id="buy">Till kassan</button>
+      <button class="buy" id="buy">Till kassan – fraktfritt</button>
       <div class="pay"><span>Kort</span><span>Klarna</span><span>Apple Pay</span><span>Google Pay</span><span>Fraktfritt</span></div>
       <div class="err" id="err"></div>
     </aside>
@@ -245,9 +253,11 @@
     <div><b>Material</b><span>Mjukt och stretchigt. Håller formen och trycket tvätt efter tvätt.</span></div>
     <div><b>Storlekar</b><span>M, L och XL. Normal passform – ta din vanliga storlek.</span></div>
     <div><b>Leverans</b><span>Postnord, 2–5 arbetsdagar. Alltid fraktfritt. Beställ senast 18 dec för jul.</span></div>
-    <div><b>Frågor</b><span><a href="mailto:joaquim@cxdesign.se">joaquim@cxdesign.se</a></span></div>
+    <div><b>Ångerrätt</b><span>14 dagar, oöppnad förpackning. Frågor? <a href="mailto:joaquim@cxdesign.se">joaquim@cxdesign.se</a></span></div>
   </div>
 </div></section>
+
+<div class="stickybar" id="stickybar"><div><b>2 par 299 kr</b><small>Fraktfritt · före jul</small></div><a href="#bestall">Välj paket →</a></div>
 
 <footer><div class="wrap foot">
   <div>© CX Marknad &amp; Kommunikation · Laholm · <a href="/">cxdesign.se</a></div>
@@ -275,12 +285,13 @@
   }
   track("pageview");
 
-  // hero flip
-  let side="";
-  const hero=document.getElementById("heroImg");
-  function setHero(){hero.style.opacity=0;setTimeout(()=>{hero.src="/smartcraft/img/svart"+side+".webp?v=2";hero.style.opacity=1;},200);}
-  let auto=setInterval(()=>{side=side?"":"-bak";document.querySelectorAll(".flip button").forEach(x=>x.classList.toggle("on",x.dataset.side===side));setHero();},3800);
-  document.querySelectorAll(".flip button").forEach(b=>b.addEventListener("click",()=>{clearInterval(auto);side=b.dataset.side;document.querySelectorAll(".flip button").forEach(x=>x.classList.toggle("on",x===b));setHero();}));
+  // nedräkning till 18 dec
+  (function(){const d=new Date(); const dl=new Date(d.getFullYear(),11,18,23,59); const days=Math.ceil((dl-d)/864e5); const el=document.getElementById("cd");
+    if(days>1) el.textContent="Beställ inom "+days+" dagar för leverans till jul"; else if(days===1) el.textContent="Sista dagen att beställa för leverans till jul"; else el.textContent="Beställ idag – skickas inom 2–5 arbetsdagar";})();
+  // sticky köpknapp på mobil tills man når beställningen
+  (function(){const sb=document.getElementById("stickybar"), ord=document.getElementById("bestall");
+    function chk(){const r=ord.getBoundingClientRect(); const show=window.scrollY>400 && r.top>window.innerHeight*0.6; sb.classList.toggle("show",show); document.body.classList.toggle("sb",show);}
+    addEventListener("scroll",chk,{passive:true}); chk();})();
 
   // slots
   let slots=[{color:"svart",size:"L"},{color:"svart",size:"L"}];
