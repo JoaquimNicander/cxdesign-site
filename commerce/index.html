@@ -413,7 +413,7 @@
   <div class="to"><div class="k">Till</div><div class="n">${esc(o.customer_name||"")}</div><div class="a">${esc(a.line1||"")}${a.line2?"<br>"+esc(a.line2):""}<br><b>${esc(a.postal_code||"")} ${esc((a.city||"").toUpperCase())}</b>${a.country&&a.country!=="SE"?"<br>"+esc(a.country):""}</div></div>
   <div class="foot"><div><span class="o">Order #${o.id}</span></div><div class="r">Hantverkarkalsongen · 20 kr/par till Prostatacancerfonden<br>cxdesign.se</div></div>
 </div>`;};
-    const def=list.length>1?"a4x4":"a6";
+    const def="a4x4";
     const html=`<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>Etiketter (${list.length})</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -450,23 +450,21 @@
   .m-a4x4 .from img{width:26mm}
   .m-a4x4 .to .n{font-size:17pt}.m-a4x4 .to .a{font-size:13.5pt}
   .sheet{display:none}
-  .m-a4x4 .sheet,.m-a4x8 .sheet{display:grid;width:210mm;height:297mm;background:#fff;grid-template-columns:105mm 105mm;align-content:start;page-break-after:always;box-sizing:border-box}
+  .m-a4x4 .sheet,.m-a4x8 .sheet{display:grid;width:210mm;height:296mm;background:#fff;grid-template-columns:105mm 105mm;align-content:start;page-break-after:always;break-after:page;box-sizing:border-box;overflow:hidden}
+  .sheet:last-child{page-break-after:auto;break-after:auto}
   .m-a4x4 .sheet .label,.m-a4x8 .sheet .label{outline:.3mm dashed #cfc8ba;outline-offset:-.15mm}
   .m-a4x4 .single,.m-a4x8 .single{display:none}
-  @media print{.bar{display:none}.wrap{padding:0;gap:0}body{background:#fff}.single .label{page-break-after:always}.sheet .label{outline:none}}
+  @media print{.bar{display:none}.wrap{padding:0;gap:0;display:block}body{background:#fff}.sheet .label{outline:none}}
 </style></head><body class="m-${def}">
-<div class="bar"><span>Format:</span>
-  <button data-f="a6">A6 liggande</button><button data-f="a7">A7 liggande</button><button data-f="l46">102×152</button>
-  <span style="opacity:.4;margin:0 4px">|</span><button data-f="a4x4">A4 · 4 per ark</button><button data-f="a4x8">A4 · 8 per ark</button>
+<div class="bar"><span>A4-ark:</span>
+  <button data-f="a4x4">4 etiketter (A6)</button><button data-f="a4x8">8 etiketter (A7)</button>
+  <span style="opacity:.6;margin-left:8px;font-size:12px">Tips: stäng av "Sidhuvud och sidfot" under Fler inställningar</span>
   <span style="margin-left:8px;opacity:.7">${list.length} etikett${list.length>1?"er":""}</span>
   <button class="p" onclick="print()">🖨 Skriv ut</button></div>
-<div class="wrap">
-  <div class="single">${list.map(lab).join("")}</div>
-  <div id="sheets"></div>
-</div>
+<div class="wrap"><div id="sheets"></div></div>
 <script>
   const LABELS=${JSON.stringify(list.map(lab))};
-  const PAGE={a6:"148mm 105mm",a7:"105mm 74mm",l46:"102mm 152mm",a4x4:"A4",a4x8:"A4"};
+  const PAGE={a4x4:"A4",a4x8:"A4"};
   function setMode(f){
     document.body.className="m-"+f;
     document.querySelectorAll(".bar [data-f]").forEach(x=>x.classList.toggle("on",x.dataset.f===f));
