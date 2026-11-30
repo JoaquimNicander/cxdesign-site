@@ -42,6 +42,12 @@
   .st.packad{background:#dde8f6;color:var(--blue)}
   .st.skickad{background:#e3f1e6;color:var(--green)}
   .items{color:var(--mute);font-size:.86rem}
+  tr.sel td{background:rgba(255,77,46,.06)}
+  .selbox,#selAll{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+  .selbar{display:none;position:sticky;bottom:12px;margin:14px auto 0;width:max-content;background:var(--txt);color:var(--bg,#fff);border-radius:999px;padding:8px 10px 8px 18px;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:5}
+  .selbar.on{display:flex}
+  .selbar b{margin-right:6px;color:#fff}
+  .selbar button{background:#fff;border-color:#fff;color:#141414;border-radius:999px}
   .empty{padding:40px;text-align:center;color:var(--mute)}
 
   /* detalj-panel */
@@ -194,9 +200,10 @@
     <input id="q" placeholder="Sök namn, mejl, ort, ordernr…">
   </div>
   <table>
-    <thead><tr><th>#</th><th>Datum</th><th>Butik</th><th>Kund</th><th class="hide-m">Varor</th><th>Antal</th><th>Betalt</th><th>Status</th></tr></thead>
-    <tbody id="rows"><tr><td colspan="8" class="empty">Laddar…</td></tr></tbody>
+    <thead><tr><th style="width:28px"><input type="checkbox" id="selAll" title="Markera alla synliga"></th><th>#</th><th>Datum</th><th>Butik</th><th>Kund</th><th class="hide-m">Varor</th><th>Antal</th><th>Betalt</th><th>Status</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="9" class="empty">Laddar…</td></tr></tbody>
   </table>
+  <div class="selbar" id="selbar"><b id="selN">0 valda</b><button id="selLabels">🏷 Etiketter på A4</button><button id="selSheets">🖨 Packsedlar</button><button id="selClear" style="color:var(--mute)">Avmarkera</button></div>
  </div>
 
  <div id="statsView" class="seg">
@@ -310,19 +317,27 @@
   }
   function render(){
     const v=visible();
-    $("rows").innerHTML=v.length?v.map(o=>`<tr class="row" data-id="${o.id}">
-      <td><b>#${o.id}</b></td><td>${dt(o.created_at)}</td>
+    $("rows").innerHTML=v.length?v.map(o=>`<tr class="row ${SEL.has(o.id)?"sel":""}" data-id="${o.id}">
+      <td><input type="checkbox" class="selbox" data-id="${o.id}" ${SEL.has(o.id)?"checked":""}></td><td><b>#${o.id}</b></td><td>${dt(o.created_at)}</td>
       <td><span class="items">${esc(shopShort(o.shop))}</span></td>
       <td><b>${esc(o.customer_name)}</b><br><span class="items">${esc(o.shipping?.city||"")}</span></td>
       <td class="hide-m items">${(o.items||[]).map(i=>`${esc(itemLabel(i))} ×${i.qty}`).join(", ")}</td>
       <td>${o.pairs}${o.free_pairs?` <span class="items">(${o.free_pairs} gratis)</span>`:""}</td>
       <td>${kr(o.total_sek)}</td>
       <td><span class="st ${norm(o.status)}">${norm(o.status)}</span></td></tr>`).join("")
-      :'<tr><td colspan="8" class="empty">Inga ordrar här ännu.</td></tr>';
+      :'<tr><td colspan="9" class="empty">Inga ordrar här ännu.</td></tr>';
+    updateSel();
   }
+  const SEL=new Set();
+  function updateSel(){ const n=SEL.size; $("selbar").classList.toggle("on",n>0); $("selN").textContent=n+" vald"+(n===1?"":"a"); const vis=visible(); $("selAll").checked=vis.length>0&&vis.every(o=>SEL.has(o.id)); }
+  $("rows").addEventListener("change",e=>{ const cb=e.target.closest(".selbox"); if(!cb) return; const id=Number(cb.dataset.id); cb.checked?SEL.add(id):SEL.delete(id); cb.closest("tr").classList.toggle("sel",cb.checked); updateSel(); });
+  $("selAll").onchange=()=>{ const vis=visible(); if($("selAll").checked) vis.forEach(o=>SEL.add(o.id)); else vis.forEach(o=>SEL.delete(o.id)); render(); };
+  $("selClear").onclick=()=>{ SEL.clear(); render(); };
+  $("selLabels").onclick=()=>printLabels(orders.filter(o=>SEL.has(o.id)));
+  $("selSheets").onclick=()=>printSheets(orders.filter(o=>SEL.has(o.id)));
   document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("on",x===b));render();});
   $("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render();});
-  $("rows").addEventListener("click",e=>{const tr=e.target.closest("tr.row");if(tr)open(Number(tr.dataset.id));});
+  $("rows").addEventListener("click",e=>{if(e.target.closest(".selbox"))return;const tr=e.target.closest("tr.row");if(tr)open(Number(tr.dataset.id));});
 
   function addr(o){const a=o.shipping;if(!a)return "–";return [esc(o.customer_name),esc(a.line1),a.line2?esc(a.line2):null,`${esc(a.postal_code)} ${esc(a.city)}`].filter(Boolean).join("<br>");}
 
@@ -387,51 +402,81 @@
   // ---- Adressetikett ----
   let SELLER=null;
   async function seller(){ if(SELLER) return SELLER; try{ const d=await api({action:"settings_get"}); SELLER=d.settings||{}; }catch(_){ SELLER={}; } return SELLER; }
-  async function printLabel(o){
+  function printLabel(o){ return printLabels([o]); }
+  async function printLabels(list){
+    if(!list.length){alert("Inga ordrar valda.");return;}
     const S=await seller();
-    const a=o.shipping||{};
     const sName=S.seller_name||"CX Marknad & Kommunikation";
     const sAddr=(S.seller_address||"Bastena 291\n312 98 Våxtorp").split(/\n/).map(esc).join("<br>");
-    const html=`<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>Etikett #${o.id}</title>
+    const lab=o=>{const a=o.shipping||{};return `<div class="label">
+  <div class="from"><img src="https://cxdesign.se/logo-ink.png" alt="CX Design"><div><div class="k">Avsändare</div><div class="a">${esc(sName)}<br>${sAddr}</div></div></div>
+  <div class="to"><div class="k">Till</div><div class="n">${esc(o.customer_name||"")}</div><div class="a">${esc(a.line1||"")}${a.line2?"<br>"+esc(a.line2):""}<br><b>${esc(a.postal_code||"")} ${esc((a.city||"").toUpperCase())}</b>${a.country&&a.country!=="SE"?"<br>"+esc(a.country):""}</div></div>
+  <div class="foot"><div><span class="o">Order #${o.id}</span></div><div class="r">Hantverkarkalsongen · 20 kr/par till Prostatacancerfonden<br>cxdesign.se</div></div>
+</div>`;};
+    const def=list.length>1?"a4x4":"a6";
+    const html=`<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>Etiketter (${list.length})</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root{--w:148mm;--h:105mm}
-  @page{size:148mm 105mm;margin:0}
   body{margin:0;background:#777;font-family:"Inter Tight",system-ui,sans-serif;color:#14110e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .bar{position:fixed;top:0;left:0;right:0;background:#14110e;color:#efe9dd;padding:10px 16px;display:flex;gap:10px;align-items:center;font-size:14px;z-index:9}
+  .bar{position:fixed;top:0;left:0;right:0;background:#14110e;color:#efe9dd;padding:10px 16px;display:flex;gap:8px;align-items:center;font-size:14px;z-index:9;flex-wrap:wrap}
   .bar button{font:inherit;font-weight:700;border:1px solid #555;background:#222;color:#efe9dd;border-radius:8px;padding:7px 12px;cursor:pointer}
   .bar button.on{background:#ff4d2e;border-color:#ff4d2e;color:#fff}
   .bar .p{margin-left:auto;background:#ff4d2e;border-color:#ff4d2e;color:#fff}
-  .wrap{padding:70px 0 40px;display:flex;justify-content:center}
-  .label{width:var(--w);height:var(--h);background:#fff;box-sizing:border-box;padding:7mm 8mm;display:grid;grid-template-columns:1fr 1.6fr;grid-template-rows:1fr auto;gap:0 7mm;position:relative;overflow:hidden}
+  .wrap{padding:70px 0 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .label{width:var(--w);height:var(--h);background:#fff;box-sizing:border-box;padding:7mm 8mm;display:grid;grid-template-columns:1fr 1.6fr;grid-template-rows:1fr auto;gap:0 7mm;position:relative;overflow:hidden;page-break-inside:avoid}
   .label::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4mm;background:#ff4d2e}
   .from{border-right:1px solid #d9d2c4;padding-right:6mm;display:flex;flex-direction:column;gap:3mm}
   .from img{width:30mm;display:block}
-  .from .k{font-family:"IBM Plex Mono",monospace;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:#6b645a}
+  .k{font-family:"IBM Plex Mono",monospace;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:#6b645a}
   .from .a{font-size:8.5pt;line-height:1.35;font-weight:500}
   .to{display:flex;flex-direction:column;justify-content:center}
-  .to .k{font-family:"IBM Plex Mono",monospace;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:#6b645a;margin-bottom:2mm}
+  .to .k{margin-bottom:2mm}
   .to .n{font-size:16pt;font-weight:800;letter-spacing:-.01em;line-height:1.1}
   .to .a{font-size:13pt;font-weight:500;line-height:1.3;margin-top:1.5mm}
   .to .a b{font-weight:800}
   .foot{grid-column:1/-1;border-top:2px solid #14110e;margin-top:4mm;padding-top:2.5mm;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;font-size:8pt;color:#6b645a}
-  .foot .o{font-family:"IBM Plex Mono",monospace;color:#14110e;font-weight:500}
+  .foot .o{font-family:"IBM Plex Mono",monospace;color:#14110e;font-weight:500;white-space:nowrap}
   .foot .r{text-align:right}
-  .label.a7{--w:105mm;--h:74mm;padding:5mm 6mm;grid-template-columns:1fr 1.5fr;gap:0 5mm}
-  .label.a7 .from img{width:22mm}.label.a7 .from .a{font-size:7pt}.label.a7 .to .n{font-size:12.5pt}.label.a7 .to .a{font-size:10.5pt}.label.a7 .foot{font-size:6.5pt;margin-top:2mm}
-  .label.l46{--w:102mm;--h:152mm;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:8mm 9mm}
-  .label.l46 .from{border-right:0;border-bottom:1px solid #d9d2c4;padding:0 0 4mm;flex-direction:row;align-items:flex-start;justify-content:space-between}
-  .label.l46 .to .n{font-size:19pt}.label.l46 .to .a{font-size:15pt}
-  @media print{.bar{display:none}.wrap{padding:0}body{background:#fff}}
-</style></head><body>
-<div class="bar"><span>Format:</span><button class="on" data-f="">A6 liggande (148×105)</button><button data-f="a7">A7 liggande (105×74)</button><button data-f="l46">Etikett 102×152</button><button class="p" onclick="print()">🖨 Skriv ut</button></div>
-<div class="wrap"><div class="label" id="lab">
-  <div class="from"><img src="https://cxdesign.se/logo-ink.png" alt="CX Design"><div><div class="k">Avsändare</div><div class="a">${esc(sName)}<br>${sAddr}</div></div></div>
-  <div class="to"><div class="k">Till</div><div class="n">${esc(o.customer_name||"")}</div><div class="a">${esc(a.line1||"")}${a.line2?"<br>"+esc(a.line2):""}<br><b>${esc(a.postal_code||"")} ${esc((a.city||"").toUpperCase())}</b>${a.country&&a.country!=="SE"?"<br>"+esc(a.country):""}</div></div>
-  <div class="foot"><div><span class="o">Order #${o.id}</span></div><div class="r">Hantverkarkalsongen · 20 kr/par till Prostatacancerfonden<br>cxdesign.se</div></div>
-</div></div>
+  /* enstaka format */
+  .m-a6 .label{--w:148mm;--h:105mm}
+  .m-a7 .label,.m-a4x8 .label{--w:105mm;--h:74mm;padding:5mm 6mm;grid-template-columns:1fr 1.5fr;gap:0 5mm}
+  .m-a7 .from img,.m-a4x8 .from img{width:22mm}.m-a7 .from .a,.m-a4x8 .from .a{font-size:7pt}.m-a7 .to .n,.m-a4x8 .to .n{font-size:12.5pt}.m-a7 .to .a,.m-a4x8 .to .a{font-size:10.5pt}.m-a7 .foot,.m-a4x8 .foot{font-size:6.5pt;margin-top:2mm}
+  .m-l46 .label{--w:102mm;--h:152mm;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:8mm 9mm}
+  .m-l46 .from{border-right:0;border-bottom:1px solid #d9d2c4;padding:0 0 4mm;flex-direction:row;align-items:flex-start;justify-content:space-between}
+  .m-l46 .to .n{font-size:19pt}.m-l46 .to .a{font-size:15pt}
+  /* A4-ark */
+  .m-a4x4 .label{--w:105mm;--h:148.5mm;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:9mm 9mm 8mm}
+  .m-a4x4 .from{border-right:0;border-bottom:1px solid #d9d2c4;padding:0 0 4mm;flex-direction:row;align-items:flex-start;justify-content:space-between}
+  .m-a4x4 .from img{width:26mm}
+  .m-a4x4 .to .n{font-size:17pt}.m-a4x4 .to .a{font-size:13.5pt}
+  .sheet{display:none}
+  .m-a4x4 .sheet,.m-a4x8 .sheet{display:grid;width:210mm;height:297mm;background:#fff;grid-template-columns:105mm 105mm;align-content:start;page-break-after:always;box-sizing:border-box}
+  .m-a4x4 .sheet .label,.m-a4x8 .sheet .label{outline:.3mm dashed #cfc8ba;outline-offset:-.15mm}
+  .m-a4x4 .single,.m-a4x8 .single{display:none}
+  @media print{.bar{display:none}.wrap{padding:0;gap:0}body{background:#fff}.single .label{page-break-after:always}.sheet .label{outline:none}}
+</style></head><body class="m-${def}">
+<div class="bar"><span>Format:</span>
+  <button data-f="a6">A6 liggande</button><button data-f="a7">A7 liggande</button><button data-f="l46">102×152</button>
+  <span style="opacity:.4;margin:0 4px">|</span><button data-f="a4x4">A4 · 4 per ark</button><button data-f="a4x8">A4 · 8 per ark</button>
+  <span style="margin-left:8px;opacity:.7">${list.length} etikett${list.length>1?"er":""}</span>
+  <button class="p" onclick="print()">🖨 Skriv ut</button></div>
+<div class="wrap">
+  <div class="single">${list.map(lab).join("")}</div>
+  <div id="sheets"></div>
+</div>
 <script>
-  document.querySelectorAll(".bar [data-f]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".bar [data-f]").forEach(x=>x.classList.toggle("on",x===b));const l=document.getElementById("lab");l.className="label "+b.dataset.f;const st=document.getElementById("pg")||document.head.appendChild(Object.assign(document.createElement("style"),{id:"pg"}));const m={"":"148mm 105mm",a7:"105mm 74mm",l46:"102mm 152mm"}[b.dataset.f];st.textContent="@page{size:"+m+";margin:0}";});
+  const LABELS=${JSON.stringify(list.map(lab))};
+  const PAGE={a6:"148mm 105mm",a7:"105mm 74mm",l46:"102mm 152mm",a4x4:"A4",a4x8:"A4"};
+  function setMode(f){
+    document.body.className="m-"+f;
+    document.querySelectorAll(".bar [data-f]").forEach(x=>x.classList.toggle("on",x.dataset.f===f));
+    const st=document.getElementById("pg")||document.head.appendChild(Object.assign(document.createElement("style"),{id:"pg"}));
+    st.textContent="@page{size:"+PAGE[f]+";margin:0}";
+    const per=f==="a4x4"?4:f==="a4x8"?8:0; const host=document.getElementById("sheets"); host.innerHTML="";
+    if(per){ for(let i=0;i<LABELS.length;i+=per){ const d=document.createElement("div"); d.className="sheet"; d.innerHTML=LABELS.slice(i,i+per).join(""); host.appendChild(d);} }
+  }
+  document.querySelectorAll(".bar [data-f]").forEach(b=>b.onclick=()=>setMode(b.dataset.f));
+  setMode("${def}");
 </script></body></html>`;
     const w=window.open("","_blank"); w.document.write(html); w.document.close();
   }
