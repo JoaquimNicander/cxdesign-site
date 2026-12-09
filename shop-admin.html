@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Shop · Produkter — CX Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#efe9dd;--card:#f6f2e9;--ink:#14110e;--muted:#8a8172;--accent:#ff4d2e;--green:#2f8f5b;--line:rgba(20,17,14,.14);--e:cubic-bezier(.23,1,.32,1)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);padding:18px 0}
+  header .in{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .tag{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:1.5rem;font-weight:800;margin:26px 0 16px;letter-spacing:-.02em}
+  .btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:.9rem;cursor:pointer;font-family:inherit;background:var(--ink);color:var(--paper);transition:transform .15s var(--e)}
+  .btn:active{transform:scale(.97)}
+  .btn.acc{background:var(--accent);color:#fff}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btn.sm{padding:7px 13px;font-size:.82rem}
+  input,textarea{font-family:inherit;font-size:.95rem;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
+  textarea{min-height:56px;resize:vertical}
+  label.ab{display:block;margin-bottom:5px}
+  label.ab .l{font-size:.72rem;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+  .gate{max-width:360px;margin:16vh auto;text-align:center}
+  .gate .row{display:flex;gap:10px;margin-top:14px}
+  .prod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;display:grid;grid-template-columns:120px 1fr;gap:18px}
+  @media(max-width:640px){.prod{grid-template-columns:1fr}}
+  .thumb{width:120px;height:90px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:#fff;font-family:'Instrument Serif',serif;font-style:italic;overflow:hidden;cursor:pointer;position:relative}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb .ov{position:absolute;inset:0;background:rgba(20,17,14,.5);color:#fff;display:none;place-items:center;font-size:.76rem;font-weight:700}
+  .thumb:hover .ov{display:grid}
+  .fields{display:grid;gap:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  @media(max-width:520px){.two,.three{grid-template-columns:1fr}}
+  .arow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
+  .arow label{display:flex;gap:6px;align-items:center;font-size:.86rem;color:var(--muted)}
+  .msg{font-size:.84rem;color:var(--muted)}
+  .msg.ok{color:var(--green)} .msg.err{color:var(--accent)}
+  footer{color:var(--muted);font-size:.82rem;padding:26px 0 50px}
+</style>
+</head>
+<body>
+<header><div class="wrap in"><b>CX Design · Shop</b><span class="tag">Produkter</span></div></header>
+<main class="wrap" id="app">
+  <div class="gate">
+    <h2>Logga in</h2>
+    <p style="color:var(--muted)">Samma nyckel som CX Commerce.</p>
+    <div class="row"><input id="key" type="password" placeholder="Admin-nyckel" autofocus><button class="btn" id="enter">Logga in</button></div>
+    <div class="msg err" id="gerr" style="margin-top:10px"></div>
+  </div>
+</main>
+<footer class="wrap">CX Design · shop-admin · <a href="/shop/" target="_blank" style="color:var(--accent)">Öppna butiken ↗</a></footer>
+<script>
+const SB="https://fueggdqtgmvldjbhcdfn.supabase.co", FN=SB+"/functions/v1/shop-admin", SHOP="cxshop";
+const $=id=>document.getElementById(id);
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let AKEY=localStorage.getItem("cxCommerceKey")||"";
+async function api(body){const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json","x-admin-key":AKEY},body:JSON.stringify(Object.assign({shop:SHOP},body))});const t=await r.text();let j={};try{j=t?JSON.parse(t):{}}catch{j={error:t}}if(!r.ok)throw new Error(j.error||("HTTP "+r.status));return j;}
+$("enter").onclick=tryLogin; $("key").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin();});
+async function tryLogin(){AKEY=$("key").value.trim();try{await api({action:"list"});localStorage.setItem("cxCommerceKey",AKEY);dash();}catch(e){$("gerr").textContent="Fel nyckel.";}}
+if(AKEY){api({action:"list"}).then(dash).catch(()=>{});}
+
+let LIST=[];
+async function dash(){
+  const d=await api({action:"list"}); LIST=d.products||[];
+  let h='<h1>Produkter <span style="font-weight:500;color:var(--muted);font-size:1rem">('+LIST.length+')</span></h1>';
+  h+='<div style="margin-bottom:16px"><button class="btn acc" onclick="addNew()">+ Ny produkt</button> <a class="btn ghost" href="/shop/" target="_blank" style="text-decoration:none">Förhandsgranska butik ↗</a></div>';
+  h+='<div id="list"></div>';
+  $("app").innerHTML=h; render();
+}
+function card(p,i){
+  const a=p.attrs||{};
+  const th=p.image_url?'<img src="'+esc(p.image_url)+'">':esc((p.name||"Bild").slice(0,2));
+  return '<div class="prod" data-i="'+i+'">'
+    +'<div><label class="thumb" title="Ladda upp bild">'+th+'<span class="ov">Byt bild</span><input type="file" accept="image/*" style="display:none" data-img></label></div>'
+    +'<div class="fields">'
+    +'<div class="two"><label class="ab"><span class="l">Namn</span><input data-f="name" value="'+esc(p.name||"")+'"></label>'
+    +'<label class="ab"><span class="l">Variant</span><input data-f="variant" value="'+esc(p.variant||"")+'"></label></div>'
+    +'<div class="three"><label class="ab"><span class="l">Kategori</span><input data-f="category" value="'+esc(a.category||"")+'"></label>'
+    +'<label class="ab"><span class="l">SKU</span><input data-f="sku" value="'+esc(p.sku||"")+'"></label>'
+    +'<label class="ab"><span class="l">Pris (kr)</span><input data-f="price_sek" type="number" value="'+(p.price_sek||0)+'"></label></div>'
+    +'<label class="ab"><span class="l">Kort rad (visas på kortet)</span><input data-f="lead" value="'+esc(a.lead||"")+'"></label>'
+    +'<label class="ab"><span class="l">Beskrivning</span><textarea data-f="description">'+esc(a.description||"")+'</textarea></label>'
+    +'<div class="arow"><label><input type="checkbox" data-f="active" '+(p.active!==false?"checked":"")+'> Aktiv</label>'
+    +'<label>Sortering <input data-f="sort" type="number" value="'+(p.sort||0)+'" style="width:70px"></label>'
+    +'<button class="btn acc sm" data-save>Spara</button>'
+    +(p.id?'<button class="btn ghost sm" data-del>Radera</button>':'')
+    +'<span class="msg" data-msg></span></div>'
+    +'</div></div>';
+}
+function render(){
+  $("list").innerHTML=LIST.map(card).join("")||'<div class="msg">Inga produkter än.</div>';
+  document.querySelectorAll(".prod").forEach(el=>{
+    const i=+el.dataset.i;
+    el.querySelector("[data-save]").onclick=()=>saveRow(i,el);
+    const del=el.querySelector("[data-del]"); if(del) del.onclick=()=>delRow(i,el);
+    el.querySelector("[data-img]").onchange=e=>upload(i,el,e.target.files[0]);
+  });
+}
+function addNew(){LIST.unshift({sku:"",name:"",variant:"",price_sek:0,active:true,sort:LIST.length+1,attrs:{category:"",lead:"",description:""}});render();}
+function collect(el){const g=f=>{const n=el.querySelector('[data-f="'+f+'"]');return n?(n.type==="checkbox"?n.checked:n.value):"";};
+  return {id:LIST[+el.dataset.i].id,sku:g("sku"),name:g("name"),variant:g("variant"),category:g("category"),price_sek:g("price_sek"),lead:g("lead"),description:g("description"),active:g("active"),sort:g("sort"),image_url:LIST[+el.dataset.i].image_url||null};}
+async function saveRow(i,el){const m=el.querySelector("[data-msg]");m.className="msg";m.textContent="Sparar…";
+  try{const p=collect(el);const d=await api({action:"save",product:p});LIST[i].id=d.id;m.className="msg ok";m.textContent="Sparat ✓";}catch(e){m.className="msg err";m.textContent=e.message;}}
+async function delRow(i,el){if(!confirm("Radera produkten?"))return;try{await api({action:"delete",id:LIST[i].id});LIST.splice(i,1);render();}catch(e){alert(e.message);}}
+async function upload(i,el,file){if(!file)return;const m=el.querySelector("[data-msg]");m.className="msg";m.textContent="Laddar upp bild…";
+  try{const s=await api({action:"sign_upload",filename:file.name});const put=await fetch(s.uploadUrl,{method:"PUT",headers:{"content-type":file.type||"application/octet-stream","x-upsert":"true"},body:file});if(!put.ok)throw new Error("Uppladdning misslyckades");
+    LIST[i].image_url=s.publicUrl;
+    // auto-save so the image sticks
+    const p=collect(el);p.image_url=s.publicUrl;const d=await api({action:"save",product:p});LIST[i].id=d.id;
+    render();}catch(e){m.className="msg err";m.textContent=e.message;}}
+window.addNew=addNew;
+</script>
+</body>
+</html>

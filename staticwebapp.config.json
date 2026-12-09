@@ -19,6 +19,16 @@
       "rewrite": "/smartcraft/index.html"
     },
     {
+      "route": "/shop",
+      "rewrite": "/shop/index.html"
+    },
+    {
+      "route": "/shop-admin.html",
+      "headers": {
+        "cache-control": "no-store, must-revalidate"
+      }
+    },
+    {
       "route": "/projekt.html",
       "headers": {
         "cache-control": "no-store, must-revalidate"
@@ -56,6 +66,7 @@
     "exclude": [
       "/commerce/*",
       "/smartcraft/*",
+      "/shop/*",
       "/k/*",
       "/allstrings/*",
       "/xlbygg/*",

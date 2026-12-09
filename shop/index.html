@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<base href="/shop/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CX Design Shop — profilmaterial & tryck</title>
+<meta name="description" content="Beställ beachflags, roll ups, banderoller och annat profilmaterial från CX Design. Betala mot faktura eller kort.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#efe9dd;--card:#f6f2e9;--ink:#14110e;--muted:#8a8172;--accent:#ff4d2e;--green:#2f8f5b;--line:rgba(20,17,14,.14);--e:cubic-bezier(.23,1,.32,1)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .mono{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+  header{border-bottom:1px solid var(--line);padding:20px 0;position:sticky;top:0;background:rgba(239,233,221,.92);backdrop-filter:blur(8px);z-index:30}
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand .logo{font-weight:900;letter-spacing:-.03em;font-size:1.25rem}
+  .brand .logo b{color:var(--accent)}
+  .brand .sub{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.2rem;color:var(--muted)}
+  .cartbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.9rem;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:transform .15s var(--e),box-shadow .15s}
+  .cartbtn:hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(20,17,14,.1)}
+  .cartbtn .n{background:var(--accent);color:#fff;border-radius:999px;font-size:.74rem;font-weight:800;padding:1px 7px;min-width:20px;text-align:center;display:none}
+  .cartbtn .n.on{display:inline-block}
+
+  .intro{padding:52px 0 14px}
+  .intro .ey{color:var(--accent);text-transform:uppercase;letter-spacing:.24em;font-size:.72rem;font-weight:700;margin-bottom:14px}
+  .intro h1{font-size:clamp(2.1rem,5.4vw,3.6rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+  .intro h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--accent)}
+  .intro .sub{color:var(--muted);margin-top:12px;font-weight:500;max-width:56ch}
+  .intro .pays{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .intro .pays span{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:700;background:var(--card)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:30px 0 90px}
+  .prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s var(--e),box-shadow .18s}
+  .prod:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(20,17,14,.1)}
+  .pimg{aspect-ratio:4/3;position:relative;display:grid;place-items:center;overflow:hidden;background:#0b0906}
+  .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:22px;background:
+      radial-gradient(130% 120% at 15% 0%,#ff6a4d 0%,#ff4d2e 42%,#d53c1f 100%)}
+  .ph .pcat{position:absolute;top:14px;left:14px;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.85;border:1px solid rgba(255,255,255,.4);padding:3px 9px;border-radius:999px}
+  .ph .pn{font-family:'Instrument Serif',serif;font-style:italic;color:#fff;font-size:1.9rem;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+  .ph .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px);background-size:16px 16px;pointer-events:none}
+  .pbody{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+  .pbody .cat{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .pbody h3{font-size:1.2rem;font-weight:800;letter-spacing:-.01em;margin-top:4px}
+  .pbody .var{color:var(--muted);font-size:.86rem;font-weight:600}
+  .pbody .lead{color:#3a352f;font-size:.9rem;margin-top:8px;flex:1}
+  .prow{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px}
+  .price b{font-size:1.4rem;font-weight:800;letter-spacing:-.02em}
+  .price span{color:var(--muted);font-size:.72rem;font-weight:600}
+  .btn{border:0;border-radius:999px;padding:11px 18px;font-weight:700;font-size:.92rem;cursor:pointer;font-family:inherit;transition:transform .15s var(--e),box-shadow .15s,opacity .15s;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+  .btn:active{transform:scale(.97)}
+  .btn-acc{background:var(--accent);color:#fff}
+  .btn-acc:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,77,46,.32)}
+  .btn-ink{background:var(--ink);color:var(--paper)}
+  .btn-ink:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(20,17,14,.25)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--ink);background:#fff}
+  .btn.full{width:100%}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .added{color:var(--green);font-weight:700;font-size:.85rem;display:none}
+  .added.on{display:inline}
+
+  /* cart drawer */
+  .ovl{position:fixed;inset:0;background:rgba(20,17,14,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+  .ovl.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--paper);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .3s var(--e);z-index:50;display:flex;flex-direction:column}
+  .drawer.on{transform:none}
+  .dhead{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+  .dhead h2{font-size:1.3rem;font-weight:800}
+  .x{background:transparent;border:0;font-size:1.5rem;cursor:pointer;color:var(--muted);line-height:1}
+  .ditems{flex:1;overflow:auto;padding:12px 22px}
+  .citem{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .citem .cth{width:60px;height:48px;border-radius:8px;flex:0 0 auto;background:var(--accent);display:grid;place-items:center;color:#fff;font-family:'Instrument Serif',serif;font-style:italic;overflow:hidden;font-size:.8rem}
+  .citem .cth img{width:100%;height:100%;object-fit:cover}
+  .citem .ct{flex:1;min-width:0}
+  .citem .ct b{font-weight:700;display:block;font-size:.95rem}
+  .citem .ct span{color:var(--muted);font-size:.8rem}
+  .step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:6px;background:#fff}
+  .step button{width:30px;height:30px;border:0;background:transparent;cursor:pointer;font-size:1.1rem;color:var(--ink)}
+  .step input{width:38px;text-align:center;border:0;background:transparent;font-weight:700;font-family:inherit;font-size:.95rem;-moz-appearance:textfield}
+  .step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none}
+  .citem .cp{text-align:right;font-weight:700;white-space:nowrap}
+  .crm{display:block;background:transparent;border:0;color:var(--muted);font-size:.74rem;cursor:pointer;margin-top:4px;text-decoration:underline}
+  .dfoot{border-top:1px solid var(--line);padding:18px 22px;background:var(--card)}
+  .drow{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.95rem}
+  .drow.tot{font-size:1.15rem;font-weight:800;border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+  .empty{color:var(--muted);text-align:center;padding:50px 20px}
+
+  /* checkout */
+  .co{display:none}
+  .co.on{display:block}
+  .shop-view.off{display:none}
+  .co .back{background:transparent;border:0;color:var(--muted);font-weight:700;cursor:pointer;padding:0;margin-bottom:6px;font-size:.9rem}
+  .co h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin:4px 0 4px}
+  .co .lead{color:var(--muted);margin-bottom:22px}
+  .cogrid{display:grid;grid-template-columns:1.3fr .9fr;gap:30px;align-items:start;padding-bottom:90px}
+  @media(max-width:820px){.cogrid{grid-template-columns:1fr}}
+  .tabs{display:flex;gap:8px;margin-bottom:18px}
+  .tab{flex:1;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+  .tab.on{border-color:var(--accent);background:#fff;box-shadow:0 0 0 1px var(--accent) inset}
+  .tab b{display:block;font-weight:800;font-size:1rem}
+  .tab span{color:var(--muted);font-size:.82rem}
+  .pane{display:none}.pane.on{display:block}
+  .form{display:grid;gap:12px}
+  .form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.form .two{grid-template-columns:1fr}}
+  label.f{display:block}
+  label.f .lb{font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:5px;display:block}
+  input.in,textarea.in{width:100%;font-family:inherit;font-size:.98rem;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink)}
+  input.in:focus,textarea.in:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .req::after{content:" *";color:var(--accent)}
+  .osum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;position:sticky;top:92px}
+  .osum h3{font-size:1.05rem;font-weight:800;margin-bottom:12px}
+  .oline{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+  .oline span{color:var(--muted)}
+  .osum .tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem;margin-top:12px}
+  .note{font-size:.8rem;color:var(--muted);margin-top:10px}
+  .msg{font-size:.9rem;margin-top:10px;min-height:1.2em}
+  .msg.err{color:var(--accent)}
+
+  .done{max-width:620px;margin:8vh auto;text-align:center;padding:0 24px}
+  .done .chk{width:68px;height:68px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:2rem;font-weight:900;margin:0 auto 20px}
+  .done h1{font-size:2.2rem;font-weight:800;letter-spacing:-.02em}
+  .done p{color:var(--muted);margin-top:10px}
+  footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.84rem}
+</style>
+</head>
+<body>
+<header><div class="wrap head-in">
+  <div class="brand"><span class="logo">CX <b>DESIGN</b></span><span class="sub">Shop</span></div>
+  <button class="cartbtn" id="cartBtn">🛒 Varukorg <span class="n" id="cartN">0</span></button>
+</div></header>
+
+<main>
+<div class="shop-view" id="shopView">
+  <section class="wrap intro">
+    <div class="ey">Profilmaterial · tryck</div>
+    <h1>Profilmaterial för <em>mässa & event</em></h1>
+    <p class="sub">Beachflags, roll ups, banderoller och mer — tryckt på din design. Beställ mot faktura (för företag) eller betala direkt med kort.</p>
+    <div class="pays"><span>🧾 Faktura för företag</span><span>💳 Kort</span><span>🖨 Tryck i fullfärg</span></div>
+  </section>
+  <section class="wrap"><div class="grid" id="grid"><div class="empty">Laddar sortimentet…</div></div></section>
+</div>
+
+<div class="co" id="coView"><section class="wrap">
+  <button class="back" id="coBack">← Fortsätt handla</button>
+  <h1>Kassa</h1>
+  <p class="lead">Välj betalsätt och fyll i dina uppgifter.</p>
+  <div class="cogrid">
+    <div>
+      <div class="tabs">
+        <button class="tab on" id="tabInv"><b>🧾 Faktura</b><span>För företag · 10 dagar netto</span></button>
+        <button class="tab" id="tabCard"><b>💳 Kort</b><span>Betala direkt via Stripe</span></button>
+      </div>
+
+      <div class="pane on" id="paneInv">
+        <div class="form">
+          <label class="f"><span class="lb req">Företag</span><input class="in" id="f-company" placeholder="Företagsnamn AB" autocomplete="organization"></label>
+          <div class="two">
+            <label class="f"><span class="lb">Org.nr</span><input class="in" id="f-org" placeholder="556XXX-XXXX"></label>
+            <label class="f"><span class="lb">Er referens</span><input class="in" id="f-ref" placeholder="Beställare / märkning"></label>
+          </div>
+          <div class="two">
+            <label class="f"><span class="lb req">Kontaktperson</span><input class="in" id="f-name" placeholder="För- och efternamn" autocomplete="name"></label>
+            <label class="f"><span class="lb req">E-post</span><input class="in" id="f-email" type="email" placeholder="namn@foretag.se" autocomplete="email"></label>
+          </div>
+          <label class="f"><span class="lb">Telefon</span><input class="in" id="f-phone" placeholder="07X-XXX XX XX" autocomplete="tel"></label>
+          <label class="f"><span class="lb req">Fakturaadress</span><input class="in" id="f-line1" placeholder="Gatuadress" autocomplete="address-line1"></label>
+          <div class="two">
+            <label class="f"><span class="lb req">Postnummer</span><input class="in" id="f-zip" placeholder="312 34" autocomplete="postal-code"></label>
+            <label class="f"><span class="lb req">Ort</span><input class="in" id="f-city" placeholder="Laholm" autocomplete="address-level2"></label>
+          </div>
+          <button class="btn btn-acc full" id="sendInv">Skicka beställning mot faktura</button>
+          <div class="msg" id="invMsg"></div>
+          <div class="note">Vi skapar en order och återkommer med en orderbekräftelse. Fakturan skickas separat (10 dagar netto). Priser visas inkl. moms.</div>
+        </div>
+      </div>
+
+      <div class="pane" id="paneCard">
+        <p style="color:#3a352f;margin-bottom:16px">Betala direkt och säkert med kort via Stripe. Du fyller i leveransuppgifter i kassan.</p>
+        <button class="btn btn-ink full" id="toStripe">Till kassan (kort) →</button>
+        <div class="msg" id="cardMsg"></div>
+        <div class="note">Du skickas till Stripes säkra betalsida. Priser inkl. moms.</div>
+      </div>
+    </div>
+
+    <aside class="osum">
+      <h3>Din beställning</h3>
+      <div id="osumLines"></div>
+      <div class="tot"><span>Totalt</span><span id="osumTot">0 kr</span></div>
+      <div class="note">Frakt tillkommer enligt leverans. Vi hör av oss om något behöver stämmas av.</div>
+    </aside>
+  </div>
+</section></div>
+
+<div class="co" id="doneView"><div class="done">
+  <div class="chk">✓</div>
+  <h1 id="doneTitle">Tack för din beställning!</h1>
+  <p id="doneText"></p>
+  <p style="margin-top:22px"><a class="btn btn-acc" href="/shop/">Till butiken</a></p>
+</div></div>
+</main>
+
+<footer class="wrap">
+  <span>© <span id="y"></span> CX Design · Laholm</span>
+  <span class="mono">joaquim@cxdesign.se</span>
+</footer>
+
+<div class="ovl" id="ovl"></div>
+<aside class="drawer" id="drawer">
+  <div class="dhead"><h2>Varukorg</h2><button class="x" id="closeCart">×</button></div>
+  <div class="ditems" id="ditems"></div>
+  <div class="dfoot">
+    <div class="drow"><span>Delsumma</span><span id="cartSub">0 kr</span></div>
+    <div class="drow tot"><span>Totalt</span><span id="cartTot">0 kr</span></div>
+    <button class="btn btn-acc full" id="toCheckout" style="margin-top:12px">Till kassan</button>
+  </div>
+</aside>
+
+<script>
+const SB="https://fueggdqtgmvldjbhcdfn.supabase.co";
+const KEY="sb_publishable_vZCnLnp41c29DFN7MLpYsQ_AUBnxJPy";
+const SHOP="cxshop";
+const CHECKOUT=SB+"/functions/v1/kalsong-checkout";
+const INVOICE=SB+"/functions/v1/shop-invoice-order";
+const $=id=>document.getElementById(id);
+const kr=n=>Number(n||0).toLocaleString("sv-SE")+" kr";
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$("y").textContent=new Date().getFullYear();
+
+let PRODUCTS=[], BYSKU={};
+let CART=load();
+function load(){try{return JSON.parse(localStorage.getItem("cxshop_cart")||"{}")}catch(e){return {}}}
+function save(){try{localStorage.setItem("cxshop_cart",JSON.stringify(CART))}catch(e){}}
+
+async function rpc(fn,args){
+  const r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});
+  if(!r.ok) throw new Error(await r.text()); const t=await r.text(); return t?JSON.parse(t):null;
+}
+async function loadCatalog(){
+  try{
+    const d=await rpc("shop_catalog",{p_shop:SHOP});
+    PRODUCTS=(d&&d.products)||[]; BYSKU={}; PRODUCTS.forEach(p=>BYSKU[p.sku]=p);
+    renderGrid();
+  }catch(e){ $("grid").innerHTML='<div class="empty">Kunde inte ladda sortimentet.</div>'; }
+}
+function tile(p){
+  if(p.image_url) return '<div class="pimg"><img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'"></div>';
+  const cat=(p.attrs&&p.attrs.category)||"Produkt";
+  return '<div class="pimg"><div class="ph"><div class="dots"></div><span class="pcat">'+esc(cat)+'</span><span class="pn">'+esc(p.name)+'</span></div></div>';
+}
+function renderGrid(){
+  if(!PRODUCTS.length){$("grid").innerHTML='<div class="empty">Inga produkter uppe än.</div>';return;}
+  $("grid").innerHTML=PRODUCTS.map(p=>{
+    const cat=(p.attrs&&p.attrs.category)||"";
+    const lead=(p.attrs&&p.attrs.lead)||(p.attrs&&p.attrs.description)||"";
+    return '<div class="prod">'+tile(p)+
+      '<div class="pbody">'+(cat?'<div class="cat">'+esc(cat)+'</div>':'')+
+      '<h3>'+esc(p.name)+'</h3>'+(p.variant?'<div class="var">'+esc(p.variant)+'</div>':'')+
+      '<div class="lead">'+esc(lead)+'</div>'+
+      '<div class="prow"><div class="price"><b>'+kr(p.price_sek)+'</b> <span>inkl. moms</span></div>'+
+      '<button class="btn btn-acc" data-add="'+esc(p.sku)+'">Lägg i varukorg</button></div>'+
+      '<div class="added" id="added-'+esc(p.sku)+'">✓ Tillagd i varukorgen</div>'+
+      '</div></div>';
+  }).join("");
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{addToCart(b.dataset.add);const a=$("added-"+b.dataset.add);if(a){a.classList.add("on");setTimeout(()=>a.classList.remove("on"),1600);}});
+}
+function count(){return Object.values(CART).reduce((a,n)=>a+n,0);}
+function subtotal(){return Object.entries(CART).reduce((a,[sku,n])=>a+(BYSKU[sku]?Number(BYSKU[sku].price_sek)*n:0),0);}
+function addToCart(sku){CART[sku]=(CART[sku]||0)+1;save();refreshCart();openCart();}
+function setQty(sku,n){n=Math.max(0,Math.min(500,n));if(n===0)delete CART[sku];else CART[sku]=n;save();refreshCart();}
+function refreshCart(){
+  const n=count(); $("cartN").textContent=n; $("cartN").classList.toggle("on",n>0);
+  const items=Object.entries(CART).filter(([s])=>BYSKU[s]);
+  if(!items.length){$("ditems").innerHTML='<div class="empty">Varukorgen är tom.</div>';$("toCheckout").disabled=true;}
+  else{$("toCheckout").disabled=false;
+    $("ditems").innerHTML=items.map(([sku,q])=>{const p=BYSKU[sku];const th=p.image_url?'<img src="'+esc(p.image_url)+'">':esc((p.name||"").slice(0,2));
+      return '<div class="citem"><div class="cth">'+th+'</div><div class="ct"><b>'+esc(p.name)+'</b>'+(p.variant?'<span>'+esc(p.variant)+'</span>':'')+
+      '<div class="step"><button data-dec="'+esc(sku)+'">−</button><input type="number" value="'+q+'" data-q="'+esc(sku)+'"><button data-inc="'+esc(sku)+'">+</button></div>'+
+      '<button class="crm" data-rm="'+esc(sku)+'">Ta bort</button></div>'+
+      '<div class="cp">'+kr(Number(p.price_sek)*q)+'</div></div>';
+    }).join("");
+    $("ditems").querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>setQty(b.dataset.inc,(CART[b.dataset.inc]||0)+1));
+    $("ditems").querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>setQty(b.dataset.dec,(CART[b.dataset.dec]||0)-1));
+    $("ditems").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>setQty(b.dataset.rm,0));
+    $("ditems").querySelectorAll("[data-q]").forEach(inp=>inp.onchange=()=>setQty(inp.dataset.q,parseInt(inp.value)||0));
+  }
+  $("cartSub").textContent=kr(subtotal()); $("cartTot").textContent=kr(subtotal());
+  renderOsum();
+}
+function renderOsum(){
+  const items=Object.entries(CART).filter(([s])=>BYSKU[s]);
+  $("osumLines").innerHTML=items.map(([sku,q])=>{const p=BYSKU[sku];return '<div class="oline"><span>'+esc(p.name)+' × '+q+'</span><b>'+kr(Number(p.price_sek)*q)+'</b></div>';}).join("")||'<div class="oline"><span>Tom</span><span></span></div>';
+  $("osumTot").textContent=kr(subtotal());
+}
+function openCart(){$("drawer").classList.add("on");$("ovl").classList.add("on");}
+function closeCart(){$("drawer").classList.remove("on");$("ovl").classList.remove("on");}
+$("cartBtn").onclick=openCart; $("closeCart").onclick=closeCart; $("ovl").onclick=closeCart;
+
+function showView(v){
+  $("shopView").classList.toggle("off",v!=="shop");
+  $("coView").classList.toggle("on",v==="checkout");
+  $("doneView").classList.toggle("on",v==="done");
+  window.scrollTo(0,0);
+}
+$("toCheckout").onclick=()=>{closeCart();renderOsum();showView("checkout");};
+$("coBack").onclick=()=>showView("shop");
+$("tabInv").onclick=()=>{$("tabInv").classList.add("on");$("tabCard").classList.remove("on");$("paneInv").classList.add("on");$("paneCard").classList.remove("on");};
+$("tabCard").onclick=()=>{$("tabCard").classList.add("on");$("tabInv").classList.remove("on");$("paneCard").classList.add("on");$("paneInv").classList.remove("on");};
+
+function cartItems(){return Object.entries(CART).filter(([s])=>BYSKU[s]).map(([sku,qty])=>({sku,qty}));}
+
+$("sendInv").onclick=async()=>{
+  const b=$("sendInv"), m=$("invMsg"); m.className="msg"; m.textContent="";
+  const items=cartItems(); if(!items.length){m.className="msg err";m.textContent="Varukorgen är tom.";return;}
+  const customer={company:$("f-company").value,org_no:$("f-org").value,ref:$("f-ref").value,name:$("f-name").value,email:$("f-email").value,phone:$("f-phone").value,line1:$("f-line1").value,postal_code:$("f-zip").value,city:$("f-city").value};
+  if(!customer.company&&!customer.name){m.className="msg err";m.textContent="Ange företag eller kontaktperson.";return;}
+  if(!customer.email){m.className="msg err";m.textContent="Ange e-post.";return;}
+  if(!customer.line1||!customer.postal_code||!customer.city){m.className="msg err";m.textContent="Fyll i fakturaadress.";return;}
+  b.disabled=true;b.textContent="Skickar…";
+  try{
+    const r=await fetch(INVOICE,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({shop:SHOP,items,customer})});
+    const d=await r.json(); if(!r.ok) throw new Error(d.error||"Något gick fel");
+    CART={};save();refreshCart();
+    $("doneTitle").textContent="Tack – beställningen är mottagen!";
+    $("doneText").innerHTML="Din order <b>#"+d.order_no+"</b> på "+kr(d.total)+" är registrerad. Vi skickar en orderbekräftelse och en faktura (10 dagar netto) till din e-post.";
+    showView("done");
+  }catch(e){m.className="msg err";m.textContent=e.message;b.disabled=false;b.textContent="Skicka beställning mot faktura";}
+};
+
+$("toStripe").onclick=async()=>{
+  const b=$("toStripe"), m=$("cardMsg"); m.className="msg";m.textContent="";
+  const items=cartItems(); if(!items.length){m.className="msg err";m.textContent="Varukorgen är tom.";return;}
+  b.disabled=true;b.textContent="Öppnar kassan…";
+  try{
+    const r=await fetch(CHECKOUT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({shop:SHOP,items})});
+    const d=await r.json(); if(!r.ok||!d.url) throw new Error(d.error||"Kunde inte öppna kassan");
+    location.href=d.url;
+  }catch(e){m.className="msg err";m.textContent=e.message;b.disabled=false;b.textContent="Till kassan (kort) →";}
+};
+
+// return from Stripe
+if(new URLSearchParams(location.search).get("paid")){
+  CART={};save();
+  $("doneTitle").textContent="Tack för ditt köp!";
+  $("doneText").textContent="Betalningen gick igenom. Du får en orderbekräftelse på mejl och vi sätter igång direkt.";
+  history.replaceState(null,"","/shop/");
+  showView("done");
+}
+refreshCart();
+loadCatalog();
+</script>
+</body>
+</html>
