@@ -168,7 +168,7 @@ button,input,textarea{font:inherit}
 </style>
 <section class="below">
   <div class="wrap">
-    <p class="count" id="antal">&nbsp;</p>
+    <p class="count" id="antal" hidden></p>
     <button class="cta" id="skriv" type="button">Skriv en hälsning</button>
     <p class="thanks" id="tack" role="status" aria-live="polite"></p>
     <p class="hint" id="tips">Alla ser paketen, men det är bara vi som kan öppna dom. Ditt eget kan du läsa själv.</p>
@@ -313,13 +313,13 @@ function renderPile(items){
   $('hog').replaceChildren(...els);
 }
 
-/* Besökare */
+/* Besökare: fem pyntpaket ligger under granen från start och trängs undan av riktiga hälsningar */
+const PYNT=[{id:'pynt-1',n:'Tomten',p:0},{id:'pynt-2',n:'Tomtemor',p:2},{id:'pynt-3',n:'Rudolf',p:4},{id:'pynt-4',n:'Nissen',p:1},{id:'pynt-5',n:'Lucia',p:3}];
 async function loadVisitor(){
   try{
     const r=await rpc('jul_senaste');
-    renderPile(r.paket);
-    $('antal').textContent=r.antal?r.antal+(r.antal===1?' hälsning':' hälsningar')+' hittills.'+(r.antal>9?' De 9 senaste ligger framme.':''):'Bli först med att lägga ett paket under granen.';
-  }catch(e){if(first)$('antal').textContent='Paketen gick inte att hämta just nu.'}
+    renderPile(PYNT.concat(r.paket).slice(-9));
+  }catch(e){if(first)renderPile(PYNT)}
 }
 
 /* Joaquim och Sofia */
@@ -462,7 +462,7 @@ $('formular').addEventListener('submit',async e=>{
       if(r){
         admin={token:tok,namn:r.namn,lista:r.lista};
         $('rubrik').textContent='God Jul '+(r.namn==='Sofia'?'Älskling':r.namn)+', här är våra julhälsningar vi fått.';
-        $('skriv').hidden=true;
+        $('skriv').hidden=true;$('antal').hidden=false;
         renderAdmin();setInterval(pollAdmin,30000);return;
       }
     }catch(e){}
