@@ -171,9 +171,9 @@ button,input,textarea{font:inherit}
     <p class="count" id="antal">&nbsp;</p>
     <button class="cta" id="skriv" type="button">Skriv en hälsning</button>
     <p class="thanks" id="tack" role="status" aria-live="polite"></p>
-    <p class="hint" id="tips">Alla ser paketen, men bara vi på CX Design kan öppna dem. Ditt eget kan du läsa själv.</p>
+    <p class="hint" id="tips">Alla ser paketen, men det är bara vi som kan öppna dom. Ditt eget kan du läsa själv.</p>
     <div class="opened-list" id="oppnade" hidden><h2>Öppnade paket</h2><ul id="oppnadelista"></ul></div>
-    <p class="foot">God jul önskar CX Design</p>
+    <p class="foot">God Jul önskar Familjen Nicander Björkman</p>
   </div>
 </section>
 
@@ -235,7 +235,7 @@ dialog::backdrop{background:rgba(10,16,30,.78)}
       <legend>Välj papper</legend>
       <div class="swatches" id="papper"></div>
     </fieldset>
-    <p class="small">Ditt namn, din hälsning och ditt foto sparas hos CX Design. Förnamnet syns på paketet. Resten kan bara vi läsa.</p>
+    <p class="small">Ditt namn, din hälsning och ditt foto sparas hos oss, familjen Nicander Björkman. Förnamnet syns på paketet. Resten kan bara vi läsa.</p>
     <p class="err" id="fel" role="alert"></p>
     <div class="row">
       <button class="btn" type="button" id="avbryt">Avbryt</button>
@@ -246,7 +246,7 @@ dialog::backdrop{background:rgba(10,16,30,.78)}
 
 <dialog id="lasruta" aria-labelledby="lastext">
   <div class="sheet card">
-    <p class="to"><span>Till CX Design</span><span class="pill" id="exempel" hidden>Ditt paket</span></p>
+    <p class="to"><span>Till familjen Nicander Björkman</span><span class="pill" id="exempel" hidden>Ditt paket</span></p>
     <img id="lasbild" alt="Foto som följde med hälsningen" hidden>
     <p class="status" id="fotostatus" hidden>Hämtar fotot …</p>
     <blockquote id="lastext"></blockquote>
@@ -355,7 +355,7 @@ function openGift(g){
   const d=$('lasruta'),img=$('lasbild'),own=mine[g.id],can=admin||own,src=admin?g:own;
   current=g;
   d.classList.toggle('locked',!can);
-  $('lastext').textContent=can?src.m:'Bara vi på CX Design kan öppna det här paketet.';
+  $('lastext').textContent=can?src.m:'Det är bara vi som kan öppna det här paketet.';
   $('lasfran').textContent='Från '+(can?src.n:String(g.n).split(' ')[0])+(admin?' · '+fmt(g.t):'');
   $('exempel').hidden=!(own&&!admin);
   img.hidden=true;img.removeAttribute('src');$('fotostatus').hidden=true;
