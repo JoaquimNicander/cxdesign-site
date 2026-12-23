@@ -461,7 +461,7 @@ $('formular').addEventListener('submit',async e=>{
       const r=await rpc('jul_admin_lista',{p_token:tok});
       if(r){
         admin={token:tok,namn:r.namn,lista:r.lista};
-        $('rubrik').textContent='God jul, '+r.namn+'! Här är paketen.';
+        $('rubrik').textContent='God Jul '+(r.namn==='Sofia'?'Älskling':r.namn)+', här är våra julhälsningar vi fått.';
         $('skriv').hidden=true;
         renderAdmin();setInterval(pollAdmin,30000);return;
       }
