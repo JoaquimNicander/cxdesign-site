@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lägg en julhälsning under granen</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Skriv några ord, så blir de ett paket under granen.">
+<meta property="og:title" content="Lägg en julhälsning under granen">
+<meta property="og:description" content="Skriv några ord, så blir de ett paket under granen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: en smal mobilkolumn, nattscen i pappersklipp. Granen står still, paketen är det som rör sig. */
+:root{
+  color-scheme:dark;
+  --night:#131f38; --night-2:#1d2e52;
+  --spruce:#1f6a4d; --spruce-dark:#16503a;
+  --lingon:#c9372c; --straw:#ebbb4c; --snow:#f5f0e6; --ink:#1a2233;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--night);color:var(--snow);font-family:var(--body);font-size:17px;line-height:1.45}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--straw);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:440px;margin:0 auto;padding:0 20px}
+.intro{padding:28px 0 4px}
+.intro p.from{margin:0 0 6px;font-size:14px;color:var(--straw);font-weight:600}
+.intro h1{font-family:var(--display);font-weight:700;font-size:40px;line-height:1.02;margin:0 0 12px;text-wrap:balance}
+.intro p.lead{margin:0;max-width:30ch;color:#d5dbe8}
+</style>
+<div class="wrap">
+  <header class="intro">
+    <h1 id="rubrik">Lägg en julhälsning under granen</h1>
+  </header>
+</div>
+
+<style>
+.scene{position:relative;max-width:440px;margin:0 auto;overflow:hidden;padding:8px 20px 0;background:linear-gradient(var(--night) 0 45%,var(--night-2))}
+#sno{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.treewrap{position:relative;width:78%;max-width:300px;margin:0 auto}
+.tree{display:block;width:100%;position:relative;z-index:1}
+.tomte{position:absolute;left:50%;bottom:8%;width:48%;margin-left:-24%;z-index:0;overflow:visible;opacity:0;transform:translateX(0) rotate(0);transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .2s}
+.tomte.out{opacity:1;transform:translateX(88%) rotate(7deg)}
+.tomte .arm{fill:none;stroke:#a92c23;stroke-width:15;stroke-linecap:round}
+.tomte .mit{fill:#1f6a4d}
+.tomte .a-wave,.tomte .a-kiss,.tomte .a-heart,.tomte .bigheart{display:none}
+.tomte .kiss{opacity:0;fill:#f58a9b}
+.tomte .bigheart{fill:#f58a9b}
+.tomte.p-wave .a-wave,.tomte.p-kiss .a-kiss,.tomte.p-heart .a-heart,.tomte.p-heart .bigheart{display:block}
+.tomte.p-wave .a-down-r,.tomte.p-kiss .a-down-r,.tomte.p-heart .a-down-r,.tomte.p-heart .a-down-l{display:none}
+.tomte .a-wave,.tomte .a-kiss{transform-origin:112px 114px}
+.tomte.p-wave .a-wave{animation:wave .4s ease-in-out infinite alternate}
+.tomte.p-kiss .a-kiss{animation:muah .7s ease-in-out infinite alternate}
+.tomte.p-kiss .kiss{animation:kiss 1.4s ease-out infinite}
+.tomte.p-kiss .k2{animation-delay:.45s}
+.tomte.p-kiss .k3{animation-delay:.9s}
+.tomte.p-heart .bigheart{animation:pulse .55s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
+@keyframes muah{to{transform:rotate(24deg)}}
+@keyframes kiss{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),-104px) scale(2)}}
+@keyframes pulse{from{transform:scale(1.8)}to{transform:scale(2.8)}}
+@media (prefers-reduced-motion:reduce){.tomte.p-kiss .k1{opacity:1;transform:translate(22px,-44px) scale(1.4)}.tomte.p-heart .bigheart{transform:scale(2)}}
+.ground{position:absolute;left:-20%;right:-20%;bottom:0;height:96px;background:var(--snow);border-radius:50% 50% 0 0/100% 100% 0 0}
+.pile{position:relative;z-index:2;display:flex;flex-wrap:wrap-reverse;justify-content:center;align-items:flex-end;gap:10px 4px;margin-top:-64px;padding:0 6px 30px;min-height:110px}
+.gift{position:relative;flex:none;width:var(--w);height:var(--h);padding:0;border:0;border-radius:3px;cursor:pointer;transform:rotate(var(--r));
+  background:linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,.16)) top/100% 24% no-repeat,var(--paper);background-size:100% 24%,var(--psize,auto)}
+.gift::before,.gift::after{content:"";position:absolute;background:var(--rib)}
+.gift::before{left:50%;top:0;bottom:0;width:9px;margin-left:-4.5px}
+.gift::after{left:0;right:0;top:24%;height:7px;margin-top:-3.5px}
+.bow{position:absolute;left:50%;top:-11px;width:30px;height:13px;margin-left:-15px}
+.bow::before,.bow::after{content:"";position:absolute;top:0;width:15px;height:13px;background:var(--rib)}
+.bow::before{left:0;border-radius:60% 10% 60% 10%}
+.bow::after{right:0;border-radius:10% 60% 10% 60%}
+.tag{position:absolute;right:-8px;bottom:-7px;z-index:1;max-width:64px;padding:1px 6px;background:var(--snow);color:var(--ink);border:1.5px solid var(--ink);font-size:11px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:rotate(-5deg)}
+.gift:hover,.gift:focus-visible{transform:rotate(var(--r)) translateY(-5px)}
+.gift{transition:transform .15s ease-out}
+.gift.leave{opacity:0;transform:translateY(18px) scale(.6);transition:opacity .35s,transform .35s}
+.gift.opened{opacity:.38}
+.gift.rain{animation:drop .9s cubic-bezier(.3,.7,.4,1) backwards;animation-delay:var(--d)}
+.gift.drop{animation:drop .9s cubic-bezier(.3,.7,.4,1) backwards}
+@keyframes drop{0%{transform:translateY(-70vh) rotate(-24deg)}68%{transform:translateY(0) rotate(var(--r))}82%{transform:translateY(-12px) rotate(var(--r))}100%{transform:translateY(0) rotate(var(--r))}}
+</style>
+<section class="scene" id="scen" aria-label="Julgran med paket">
+  <canvas id="sno" aria-hidden="true"></canvas>
+  <div class="treewrap">
+  <svg class="tomte" id="tomte" viewBox="0 0 160 220" aria-hidden="true">
+    <g class="a-down-l"><path class="arm" d="M48 114 L30 154"/><circle fill="#f5f0e6" cx="31" cy="150" r="9"/><circle class="mit" cx="28" cy="162" r="10"/><circle class="mit" cx="38" cy="158" r="4.5"/></g>
+    <g class="a-down-r"><path class="arm" d="M112 114 L130 154"/><circle fill="#f5f0e6" cx="129" cy="150" r="9"/><circle class="mit" cx="132" cy="162" r="10"/><circle class="mit" cx="122" cy="158" r="4.5"/></g>
+    <rect x="46" y="196" width="30" height="20" rx="9" fill="#1a2233"/><rect x="84" y="196" width="30" height="20" rx="9" fill="#1a2233"/>
+    <path d="M44 122 Q44 100 80 100 Q116 100 116 122 L120 186 Q80 198 40 186Z" fill="#c9372c"/>
+    <path d="M80 100 Q116 100 116 122 L120 186 Q100 193 80 194Z" fill="#b53127"/>
+    <rect x="74" y="102" width="12" height="86" fill="#f5f0e6"/>
+    <path d="M40 180 Q80 194 120 180 L121 193 Q80 207 39 193Z" fill="#f5f0e6"/>
+    <path d="M42 150 Q80 158 118 150 L118.6 162 Q80 170 41.4 162Z" fill="#1a2233"/>
+    <rect x="70" y="149" width="20" height="18" rx="2" fill="#ebbb4c"/><rect x="75" y="154" width="10" height="8" fill="#1a2233"/>
+    <circle cx="80" cy="116" r="3" fill="#1a2233"/><circle cx="80" cy="134" r="3" fill="#1a2233"/>
+    <circle cx="54" cy="76" r="6" fill="#e9bf9c"/><circle cx="106" cy="76" r="6" fill="#e9bf9c"/>
+    <circle cx="80" cy="74" r="26" fill="#f2cfae"/>
+    <circle cx="63" cy="81" r="6.5" fill="#ef9f93"/><circle cx="97" cy="81" r="6.5" fill="#ef9f93"/>
+    <path d="M54 76 Q48 112 64 128 Q80 142 96 128 Q112 112 106 76 Q94 92 80 92 Q66 92 54 76Z" fill="#f5f0e6"/>
+    <path d="M62 110 q5 7 10 0 M88 110 q5 7 10 0 M73 123 q7 7 14 0 M58 96 q3 6 8 3 M94 99 q5 3 8 -3" fill="none" stroke="#d3cbbb" stroke-width="2" stroke-linecap="round"/>
+    <path d="M73 97 Q80 108 87 97Z" fill="#a92c23"/>
+    <path d="M80 91 Q70 83 59 92 Q70 102 80 93 Q90 102 101 92 Q90 83 80 91Z" fill="#fff" stroke="#d3cbbb" stroke-width="1.2"/>
+    <circle cx="80" cy="84" r="7" fill="#e58f7b"/><circle cx="78" cy="82" r="2" fill="#f6b9a8"/>
+    <circle cx="70" cy="70" r="3.2" fill="#1a2233"/><circle cx="90" cy="70" r="3.2" fill="#1a2233"/>
+    <circle cx="71" cy="69" r="1" fill="#fff"/><circle cx="91" cy="69" r="1" fill="#fff"/>
+    <path d="M63 62 q7 -6 13 0 M84 62 q7 -6 13 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M52 58 Q56 14 96 8 Q120 6 127 36 Q112 22 102 30 Q110 44 108 58Z" fill="#c9372c"/>
+    <path d="M96 8 Q120 6 127 36 Q112 22 102 30Z" fill="#a92c23"/>
+    <circle cx="128" cy="40" r="9" fill="#f5f0e6"/>
+    <rect x="47" y="51" width="66" height="15" rx="7.5" fill="#f5f0e6"/>
+    <g class="a-wave"><path class="arm" d="M112 114 L144 74"/><circle fill="#f5f0e6" cx="141" cy="78" r="9"/><circle class="mit" cx="149" cy="67" r="10"/><circle class="mit" cx="139" cy="62" r="4.5"/></g>
+    <g class="a-kiss"><path class="arm" d="M112 114 Q138 108 106 95"/><circle class="mit" cx="103" cy="94" r="10"/><circle class="mit" cx="108" cy="85" r="4.5"/></g>
+    <g class="a-heart"><path class="arm" d="M48 114 Q32 144 64 140"/><path class="arm" d="M112 114 Q128 144 96 140"/>
+      <path d="M80 127 C71 113 53 121 58 138 C61 149 73 156 80 163Z" fill="#1f6a4d" stroke="#f5f0e6" stroke-width="2"/>
+      <path d="M80 127 C89 113 107 121 102 138 C99 149 87 156 80 163Z" fill="#2a8a64" stroke="#f5f0e6" stroke-width="2"/></g>
+    <g transform="translate(86,98)"><path class="kiss k1" style="--x:40px" d="M0 5 C-11 -5 -5 -12 0 -6 C5 -12 11 -5 0 5Z"/><path class="kiss k2" style="--x:-10px" d="M0 5 C-11 -5 -5 -12 0 -6 C5 -12 11 -5 0 5Z"/><path class="kiss k3" style="--x:18px" d="M0 5 C-11 -5 -5 -12 0 -6 C5 -12 11 -5 0 5Z"/></g>
+    <g transform="translate(80,-12)"><path class="bigheart" d="M0 5 C-11 -5 -5 -12 0 -6 C5 -12 11 -5 0 5Z"/></g>
+  </svg>
+  <svg class="tree" viewBox="0 0 300 330" role="img" aria-label="Julgran">
+    <rect x="138" y="286" width="24" height="40" fill="#6b4a2e"/>
+    <polygon points="150,140 45,292 255,292" fill="#1f6a4d"/>
+    <polygon points="150,140 255,292 150,292" fill="#16503a"/>
+    <polygon points="150,82 70,204 230,204" fill="#237a58"/>
+    <polygon points="150,82 230,204 150,204" fill="#1a5d43"/>
+    <polygon points="150,32 97,124 203,124" fill="#2a8a64"/>
+    <polygon points="150,32 203,124 150,124" fill="#1f6a4d"/>
+    <path d="M112 110 Q150 128 190 106M90 186 Q150 214 214 180M72 266 Q150 300 232 258" fill="none" stroke="#ebbb4c" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <g>
+      <circle cx="128" cy="96" r="7" fill="#c9372c"/><circle cx="176" cy="150" r="7" fill="#f5f0e6"/>
+      <circle cx="112" cy="170" r="8" fill="#ebbb4c"/><circle cx="196" cy="232" r="8" fill="#c9372c"/>
+      <circle cx="100" cy="246" r="8" fill="#f5f0e6"/><circle cx="150" cy="226" r="7" fill="#ebbb4c"/>
+    </g>
+    <polygon points="150,4 157,22 176,23 161,35 166,54 150,43 134,54 139,35 124,23 143,22" fill="#ebbb4c"/>
+  </svg>
+  </div>
+  <div class="ground"></div>
+  <div class="pile" id="hog"></div>
+</section>
+
+<style>
+.below{background:var(--snow);color:var(--ink)}
+.below .wrap{padding-top:4px;padding-bottom:40px;text-align:center}
+.count{margin:0 0 14px;font-weight:600}
+.cta{display:inline-block;border:0;border-radius:999px;background:var(--lingon);color:#fff;font-weight:600;font-size:18px;padding:15px 30px;cursor:pointer}
+.cta:hover{background:#ad2c23}
+.hint{margin:14px auto 0;max-width:34ch;font-size:14px;color:#55607a}
+.thanks{margin:14px 0 0;font-weight:600;color:var(--spruce-dark);min-height:1.45em}
+.cta[hidden]{display:none}
+.cta:disabled{opacity:.6;cursor:default}
+.opened-list{text-align:left;margin-top:28px;border-top:2px solid var(--ink);padding-top:16px}
+.opened-list h2{font-family:var(--display);font-size:22px;margin:0 0 8px}
+.opened-list ul{list-style:none;margin:0;padding:0}
+.opened-list button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #d9d2c3;padding:10px 0;color:inherit;cursor:pointer;overflow-wrap:anywhere}
+.opened-list strong{display:block;font-size:14px}
+.opened-list .pill{margin-left:6px}
+.foot{margin:34px 0 0;font-size:13px;color:#55607a}
+</style>
+<section class="below">
+  <div class="wrap">
+    <p class="count" id="antal">&nbsp;</p>
+    <button class="cta" id="skriv" type="button">Skriv en hälsning</button>
+    <p class="thanks" id="tack" role="status" aria-live="polite"></p>
+    <p class="hint" id="tips">Alla ser paketen, men bara vi på CX Design kan öppna dem. Ditt eget kan du läsa själv.</p>
+    <div class="opened-list" id="oppnade" hidden><h2>Öppnade paket</h2><ul id="oppnadelista"></ul></div>
+    <p class="foot">God jul önskar CX Design</p>
+  </div>
+</section>
+
+<style>
+dialog{width:calc(100% - 32px);max-width:400px;border:0;border-radius:14px;padding:0;background:var(--snow);color:var(--ink)}
+dialog::backdrop{background:rgba(10,16,30,.78)}
+.sheet{padding:24px 22px 22px}
+.sheet h2{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.1;margin:0 0 16px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label,.papers legend{font-size:14px;font-weight:600}
+.field input,.field textarea{width:100%;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);padding:10px 12px}
+.field textarea{resize:vertical;min-height:92px}
+.left{font-size:13px;color:#55607a;justify-self:end;font-variant-numeric:tabular-nums}
+.papers{border:0;padding:0;margin:0 0 18px}
+.papers legend{padding:0;margin-bottom:8px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches input{position:absolute;opacity:0;width:1px;height:1px}
+.swatches span{display:block;width:46px;height:46px;border-radius:6px;border:3px solid transparent;background:var(--paper);background-size:var(--psize,auto);cursor:pointer}
+.swatches input:checked + span{border-color:var(--ink);transform:scale(1.08)}
+.swatches input:focus-visible + span{outline:3px solid var(--lingon);outline-offset:2px}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.primary{background:var(--lingon);border-color:var(--lingon);color:#fff}
+.small{font-size:12.5px;color:#55607a;margin:0 0 12px}
+.card .status{font-size:14px;color:#55607a;margin:0 0 12px}
+.card .status[hidden]{display:none}
+.err{color:var(--lingon);font-size:14px;font-weight:600;margin:0 0 12px;min-height:1.3em}
+.card .to{font-size:13px;font-weight:600;color:#55607a;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.pill{background:var(--straw);color:var(--ink);border-radius:999px;padding:1px 9px;font-size:12px}
+.card blockquote{font-family:var(--display);font-weight:500;font-size:25px;line-height:1.2;margin:0 0 14px;overflow-wrap:anywhere}
+.card .who{margin:0 0 20px;font-weight:600}
+.locked blockquote{font-size:21px;color:#55607a}
+.card img{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:8px;margin:0 0 14px}
+.card img[hidden]{display:none}
+.field input[type=file]{border-style:dashed;padding:8px}
+.photo-prev{display:flex;gap:12px;align-items:center}
+.photo-prev[hidden]{display:none}
+.photo-prev img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+.photo-prev .btn{padding:6px 14px;font-size:14px}
+</style>
+<dialog id="skrivruta" aria-labelledby="skrivrubrik">
+  <form class="sheet" id="formular" novalidate>
+    <h2 id="skrivrubrik">Din hälsning</h2>
+    <div class="field">
+      <label for="fran">Ditt namn</label>
+      <input id="fran" name="fran" type="text" maxlength="30" autocomplete="given-name" placeholder="Förnamn räcker">
+    </div>
+    <div class="field">
+      <label for="halsning">Hälsning</label>
+      <textarea id="halsning" name="halsning" maxlength="140" placeholder="God jul och gott nytt år!"></textarea>
+      <span class="left" id="kvar">140 tecken kvar</span>
+    </div>
+    <div class="field">
+      <label for="foto">Foto (valfritt)</label>
+      <input id="foto" name="foto" type="file" accept="image/*">
+      <div class="photo-prev" id="fotovy" hidden><img id="fotobild" alt="Valt foto"><button class="btn" type="button" id="fotobort">Ta bort fotot</button></div>
+    </div>
+    <fieldset class="papers">
+      <legend>Välj papper</legend>
+      <div class="swatches" id="papper"></div>
+    </fieldset>
+    <p class="small">Ditt namn, din hälsning och ditt foto sparas hos CX Design. Förnamnet syns på paketet. Resten kan bara vi läsa.</p>
+    <p class="err" id="fel" role="alert"></p>
+    <div class="row">
+      <button class="btn" type="button" id="avbryt">Avbryt</button>
+      <button class="btn primary" type="submit" id="skicka">Lägg under granen</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="lasruta" aria-labelledby="lastext">
+  <div class="sheet card">
+    <p class="to"><span>Till CX Design</span><span class="pill" id="exempel" hidden>Ditt paket</span></p>
+    <img id="lasbild" alt="Foto som följde med hälsningen" hidden>
+    <p class="status" id="fotostatus" hidden>Hämtar fotot …</p>
+    <blockquote id="lastext"></blockquote>
+    <p class="who" id="lasfran"></p>
+    <div class="row"><button class="btn" type="button" id="stang">Stäng</button><button class="btn primary" type="button" id="nasta" hidden>Nästa paket</button></div>
+  </div>
+</dialog>
+
+<script>
+const API='https://fueggdqtgmvldjbhcdfn.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_vZCnLnp41c29DFN7MLpYsQ_AUBnxJPy';
+const PAPERS=[
+  {paper:'#c9372c',rib:'#ebbb4c',name:'Lingonrött'},
+  {paper:'repeating-linear-gradient(45deg,#f5f0e6 0 7px,#c9372c 7px 14px)',rib:'#1f6a4d',name:'Polkagris'},
+  {paper:'radial-gradient(circle,#f5f0e6 2.5px,#1f6a4d 3px)',size:'13px 13px',rib:'#c9372c',name:'Gröna prickar'},
+  {paper:'#ebbb4c',rib:'#c9372c',name:'Halmgult'},
+  {paper:'repeating-linear-gradient(90deg,#2b4a86 0 9px,#3c63ad 9px 18px)',rib:'#f5f0e6',name:'Blå ränder'}
+];
+
+const $=id=>document.getElementById(id);
+const MAXADMIN=24,MINE='jul-mina-paket';
+async function rpc(fn,args){
+  const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+  const d=await r.json().catch(()=>null);
+  if(!r.ok)throw new Error((d&&d.message)||('fel '+r.status));
+  return d;
+}
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h};
+let mine={};
+try{mine=JSON.parse(localStorage.getItem(MINE))||{}}catch(e){mine={}}
+function saveMine(){
+  try{localStorage.setItem(MINE,JSON.stringify(mine))}
+  catch(e){try{const slim={};for(const k in mine)slim[k]={n:mine[k].n,m:mine[k].m,p:mine[k].p};localStorage.setItem(MINE,JSON.stringify(slim))}catch(e2){}}
+}
+const shown=new Set();
+let first=true,admin=null,pending=null,current=null,tomteTimers=[],busy=false;
+
+function tomteShow(){
+  const t=$('tomte'),pose=p=>{t.setAttribute('class','tomte out'+(p?' p-'+p:''))};
+  tomteTimers.forEach(clearTimeout);pose('');
+  tomteTimers=[[700,()=>pose('wave')],[2500,()=>pose('kiss')],[4700,()=>pose('heart')],[7200,()=>t.setAttribute('class','tomte')]].map(([ms,f])=>setTimeout(f,ms));
+}
+function giftEl(g,anim,i){
+  const b=document.createElement('button'),h=hash(g.id),p=PAPERS[g.p%PAPERS.length],fn=String(g.n).split(' ')[0];
+  b.type='button';b.className='gift'+(anim?' '+anim:'');
+  if(anim==='rain')b.style.setProperty('--d',(i*110)+'ms');
+  b.style.setProperty('--w',(54+h%26)+'px');
+  b.style.setProperty('--h',(46+(h>>3)%24)+'px');
+  b.style.setProperty('--r',((h%9)-4)+'deg');
+  b.style.setProperty('--paper',p.paper);
+  b.style.setProperty('--rib',p.rib);
+  if(p.size)b.style.setProperty('--psize',p.size);
+  b.setAttribute('aria-label','Paket från '+fn);
+  const bow=document.createElement('span');bow.className='bow';
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=fn;
+  b.append(bow,tag);
+  b.addEventListener('click',()=>openGift(g));
+  return b;
+}
+function renderPile(items){
+  const els=items.map((g,i)=>giftEl(g,first?'rain':(shown.has(g.id)?'':'drop'),i));
+  items.forEach(g=>shown.add(g.id));
+  if(items.length)first=false;
+  $('hog').replaceChildren(...els);
+}
+
+/* Besökare */
+async function loadVisitor(){
+  try{
+    const r=await rpc('jul_senaste');
+    renderPile(r.paket);
+    $('antal').textContent=r.antal?r.antal+(r.antal===1?' hälsning':' hälsningar')+' hittills.'+(r.antal>9?' De 9 senaste ligger framme.':''):'Bli först med att lägga ett paket under granen.';
+  }catch(e){if(first)$('antal').textContent='Paketen gick inte att hämta just nu.'}
+}
+
+/* Joaquim och Sofia */
+const fmt=t=>new Date(t).toLocaleString('sv-SE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function renderAdmin(){
+  const all=admin.lista,unread=all.filter(g=>!g.last),read=all.filter(g=>g.last);
+  renderPile(unread.slice(0,MAXADMIN));
+  $('antal').textContent=admin.namn+' har öppnat '+read.length+' av '+all.length+' paket';
+  $('tips').textContent=!all.length?'Inga paket ännu. De trillar ner här när de kommer.'
+    :!unread.length?'Alla paket är öppnade. Nya trillar ner här när de kommer.'
+    :unread.length>MAXADMIN?'Tryck på ett paket för att öppna det. Ytterligare '+(unread.length-MAXADMIN)+' väntar och trillar ner efter hand.'
+    :'Tryck på ett paket för att öppna det.';
+  $('oppnade').hidden=!read.length;
+  $('oppnadelista').replaceChildren(...read.slice().reverse().map(g=>{
+    const li=document.createElement('li'),b=document.createElement('button'),st=document.createElement('strong');
+    b.type='button';st.textContent=g.n;
+    if(g.f){const c=document.createElement('span');c.className='pill';c.textContent='Foto';st.append(c)}
+    b.append(st,document.createTextNode(g.m));b.addEventListener('click',()=>openGift(g));
+    li.append(b);return li;
+  }));
+}
+async function pollAdmin(){
+  if(document.hidden)return;
+  try{
+    const r=await rpc('jul_admin_lista',{p_token:admin.token});if(!r)return;
+    const local=new Set(admin.lista.filter(g=>g.last).map(g=>g.id));
+    admin.lista=r.lista.map(g=>(g.last=g.last||local.has(g.id),g));
+    renderAdmin();
+  }catch(e){}
+}
+
+function openGift(g){
+  const d=$('lasruta'),img=$('lasbild'),own=mine[g.id],can=admin||own,src=admin?g:own;
+  current=g;
+  d.classList.toggle('locked',!can);
+  $('lastext').textContent=can?src.m:'Bara vi på CX Design kan öppna det här paketet.';
+  $('lasfran').textContent='Från '+(can?src.n:String(g.n).split(' ')[0])+(admin?' · '+fmt(g.t):'');
+  $('exempel').hidden=!(own&&!admin);
+  img.hidden=true;img.removeAttribute('src');$('fotostatus').hidden=true;
+  if(admin){
+    if(g.f){
+      $('fotostatus').hidden=false;$('fotostatus').textContent='Hämtar fotot …';
+      rpc('jul_admin_foto',{p_token:admin.token,p_id:g.id}).then(f=>{
+        if(current!==g)return;
+        if(f){img.src=f;img.hidden=false;$('fotostatus').hidden=true}else $('fotostatus').textContent='Fotot gick inte att hämta.';
+      }).catch(()=>{if(current===g)$('fotostatus').textContent='Fotot gick inte att hämta.'});
+    }
+    if(!g.last){g.last=true;rpc('jul_admin_last',{p_token:admin.token,p_id:g.id}).catch(()=>{});renderAdmin()}
+    $('nasta').hidden=!admin.lista.some(x=>!x.last);
+  }else{
+    $('nasta').hidden=true;
+    if(own&&own.f){img.src=own.f;img.hidden=false}
+  }
+  if(!d.open)d.showModal();
+}
+$('nasta').addEventListener('click',()=>{const n=admin&&admin.lista.find(x=>!x.last);if(n)openGift(n)});
+
+/* Formulär */
+PAPERS.forEach((p,i)=>{
+  const l=document.createElement('label'),inp=document.createElement('input'),s=document.createElement('span');
+  inp.type='radio';inp.name='papper';inp.value=i;inp.id='papper-'+i;inp.checked=i===0;
+  inp.setAttribute('aria-label',p.name);
+  s.style.setProperty('--paper',p.paper);if(p.size)s.style.setProperty('--psize',p.size);
+  l.append(inp,s);$('papper').append(l);
+});
+const chosen=()=>+(document.querySelector('input[name=papper]:checked')||{value:0}).value;
+const updateLeft=()=>{$('kvar').textContent=(140-$('halsning').value.length)+' tecken kvar'};
+$('halsning').addEventListener('input',updateLeft);
+function showPhoto(){$('fotovy').hidden=!pending;if(pending)$('fotobild').src=pending;else $('fotobild').removeAttribute('src')}
+function shrink(im,max,q){
+  const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',q);
+}
+$('foto').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{const im=new Image();
+    im.onload=()=>{
+      let d=shrink(im,900,.78);if(d.length>560000)d=shrink(im,720,.7);if(d.length>560000)d=shrink(im,560,.6);
+      if(d.length>560000||d.indexOf('data:image/jpeg;base64,')!==0){$('fel').textContent='Bilden blev för stor. Prova en annan.';e.target.value='';return}
+      pending=d;$('fel').textContent='';showPhoto()};
+    im.onerror=()=>{$('fel').textContent='Det gick inte att läsa bilden. Prova en annan.';e.target.value=''};
+    im.src=r.result};
+  r.readAsDataURL(f);
+});
+$('fotobort').addEventListener('click',()=>{pending=null;$('foto').value='';showPhoto()});
+$('skriv').addEventListener('click',()=>{$('fel').textContent='';$('skrivruta').showModal()});
+$('avbryt').addEventListener('click',()=>$('skrivruta').close());
+$('stang').addEventListener('click',()=>$('lasruta').close());
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
+
+$('formular').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(busy)return;
+  const n=$('fran').value.trim(),m=$('halsning').value.trim(),btn=$('skicka');
+  if(!n){$('fel').textContent='Skriv ditt namn så vi vet vem paketet är från.';$('fran').focus();return}
+  if(!m){$('fel').textContent='Skriv några ord i hälsningen.';$('halsning').focus();return}
+  busy=true;btn.disabled=true;btn.textContent='Slår in paketet …';$('fel').textContent='';
+  try{
+    const p=chosen(),id=await rpc('jul_lagg',{p_namn:n,p_halsning:m,p_papper:p,p_foto:pending});
+    mine[id]={n,m,p};if(pending)mine[id].f=pending;saveMine();
+    $('skrivruta').close();
+    $('formular').reset();pending=null;showPhoto();$('papper-0').checked=true;updateLeft();
+    await loadVisitor();
+    setTimeout(tomteShow,1100);
+    $('scen').scrollIntoView({behavior:'smooth',block:'center'});
+    $('tack').textContent='Tack '+n.split(' ')[0]+'! Ditt paket ligger under granen.';
+  }catch(err){
+    $('fel').textContent=err.message==='vanta'?'Det är kö vid granen just nu. Försök igen om en minut.':'Det gick inte att spara just nu. Försök igen om en stund.';
+  }
+  busy=false;btn.disabled=false;btn.textContent='Lägg under granen';
+});
+
+/* Snö */
+(function(){
+  const c=$('sno'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let w=0,h=0,flakes=[];
+  function size(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)}
+  function seed(){flakes=Array.from({length:46},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.2,v:.25+Math.random()*.6,s:Math.random()*6.28}))}
+  function draw(t){
+    x.clearRect(0,0,w,h);x.fillStyle='rgba(245,240,230,.8)';
+    for(const f of flakes){
+      if(!still){f.y+=f.v;f.x+=Math.sin(t/1400+f.s)*.25;if(f.y>h){f.y=-4;f.x=Math.random()*w}}
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill();
+    }
+    if(!still)requestAnimationFrame(draw);
+  }
+  size();seed();draw(0);
+  addEventListener('resize',()=>{size();if(still)draw(0)});
+})();
+
+
+/* Start */
+(async()=>{
+  const tok=location.hash.slice(1);
+  if(tok.length>=16){
+    try{
+      const r=await rpc('jul_admin_lista',{p_token:tok});
+      if(r){
+        admin={token:tok,namn:r.namn,lista:r.lista};
+        $('rubrik').textContent='God jul, '+r.namn+'! Här är paketen.';
+        $('skriv').hidden=true;
+        renderAdmin();setInterval(pollAdmin,30000);return;
+      }
+    }catch(e){}
+  }
+  await loadVisitor();
+  setInterval(()=>{if(!document.hidden&&!$('skrivruta').open)loadVisitor()},20000);
+})();
+</script>
+</body>
+</html>

@@ -59,6 +59,19 @@
     {
       "route": "/xlbygg",
       "rewrite": "/xlbygg/index.html"
+    },
+    {
+      "route": "/jul",
+      "rewrite": "/jul/index.html",
+      "headers": {
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "route": "/jul/*",
+      "headers": {
+        "cache-control": "no-store"
+      }
     }
   ],
   "navigationFallback": {
@@ -70,6 +83,7 @@
       "/k/*",
       "/allstrings/*",
       "/xlbygg/*",
+      "/jul/*",
       "/ledskarmar.html",
       "/*.png",
       "/*.jpg",
